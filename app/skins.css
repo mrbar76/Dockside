@@ -109,3 +109,128 @@
 [data-skin="signal"] .ride .requests { border: 3px solid #000; }
 /* Chart: magenta stays reserved for warnings, so event rows read in chart ink. */
 [data-skin="chart"] .club-body a.event { color: var(--ink); }
+
+/* Skin: commodore. Night outside, ivory inside. The public home page is drawn
+   on the brand color with the photograph fading into it; every other screen is
+   paper, framed by a night masthead and tab bar. Every color comes from the
+   club's tokens: brand is the night, on-brand the paper, trim the metal, accent
+   the metal dark enough to read on paper, warn for warnings and errors only.
+   The display face is whatever the tokens name; nothing here leans on its shape. */
+[data-skin="commodore"] {
+  --c-night: var(--brand); --c-paper: var(--on-brand); --c-trim: var(--trim, var(--accent)); --c-warn-base: var(--warn, var(--accent));
+  --c-night-muted: color-mix(in srgb, var(--on-brand) 72%, var(--brand)); --c-night-line: color-mix(in srgb, var(--on-brand) 18%, var(--brand));
+  --c-acc: var(--accent); --c-fill: var(--brand); --c-on-fill: var(--on-brand); --c-warn: var(--c-warn-base); --c-focus: var(--ink);
+  --c-ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+[data-skin="commodore"] :focus-visible { outline: 2px solid var(--c-focus); outline-offset: 3px; }
+[data-skin="commodore"] .demo-bar { --c-focus: var(--c-trim); background: var(--c-night); color: var(--c-paper); border-bottom: 1px solid var(--c-night-line); }
+
+/* Masthead and tabs: night, with one line of trim under them. */
+[data-skin="commodore"] > header { --c-focus: var(--c-trim); background: var(--c-night); color: var(--c-paper); border-bottom: 1px solid var(--c-trim); }
+[data-skin="commodore"] .masthead > a:first-child { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--c-paper); box-shadow: 0 0 0 1px var(--c-night), 0 0 0 2px var(--c-trim); }
+[data-skin="commodore"] .masthead .burgee { width: 1.7rem; }
+[data-skin="commodore"] .masthead .name { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 500; }
+[data-skin="commodore"] .masthead .pos { color: var(--c-night-muted); }
+[data-skin="commodore"] .masthead .who a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--c-trim); font-size: 0.84rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; }
+[data-skin="commodore"] .tabs { background: var(--c-night); color: var(--c-night-muted); border-top: 1px solid var(--c-night-line); }
+[data-skin="commodore"] .tabs a { border-top-width: 2px; margin-top: -1px; }
+[data-skin="commodore"] .tabs a[aria-current="page"] { color: var(--c-paper); border-top-color: var(--c-trim); font-weight: 500; }
+@media (min-width: 52rem) {
+  [data-skin="commodore"] .tabs { border-top: 0; padding-bottom: 0; }
+  [data-skin="commodore"] .tabs a { border-bottom: 2px solid transparent; margin: 0; padding: 0.5rem 0 0.6rem; }
+  [data-skin="commodore"] .tabs a[aria-current="page"] { border-bottom-color: var(--c-trim); }
+}
+
+/* Type: display face for headings, small spaced capitals for labels. */
+[data-skin="commodore"] h1, [data-skin="commodore"] h2, [data-skin="commodore"] .tide .next, [data-skin="commodore"] .checkout .amount { font-weight: 500; }
+[data-skin="commodore"] h3 { font-family: var(--font-body); font-weight: 600; font-size: 1.1rem; line-height: 1.3; }
+[data-skin="commodore"] .club-body a:not(.btn) { color: var(--c-acc); }
+[data-skin="commodore"] .club-body a.event { color: var(--ink); }
+[data-skin="commodore"] .linkish { color: var(--c-acc); }
+[data-skin="commodore"] .wrap > p:first-child > a:only-child, [data-skin="commodore"] .wrap > header > h1 + .muted, [data-skin="commodore"] .boater, [data-skin="commodore"] .people th, [data-skin="commodore"] .event .date span {
+  font-family: var(--font-body); font-size: 0.82rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+}
+[data-skin="commodore"] .wrap > p:first-child > a:only-child { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+[data-skin="commodore"] .wrap > header > h1 + .muted { margin-top: 0.5rem; }
+[data-skin="commodore"] .boater { color: var(--muted); letter-spacing: 0.12em; }
+
+/* Buttons: one filled, the rest outlined. Fields: a thin ink line on the field color. */
+[data-skin="commodore"] .btn { padding: 0.85rem 1.3rem; border: 1px solid var(--c-fill); background: var(--c-fill); color: var(--c-on-fill); font-size: 0.84rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1.55; text-align: center; -webkit-tap-highlight-color: transparent; transition: background-color 160ms ease, transform 120ms var(--c-ease); }
+[data-skin="commodore"] .btn.sm { padding: 0.7rem 1rem; font-size: 0.82rem; }
+[data-skin="commodore"] .btn > span { text-transform: none; letter-spacing: 0; }
+[data-skin="commodore"] .btn.quiet { background: transparent; border-color: var(--ink); color: var(--ink); }
+[data-skin="commodore"] .btn.danger { background: transparent; border-color: var(--c-warn); color: var(--c-warn); }
+[data-skin="commodore"] .btn:active { transform: scale(0.985); }
+[data-skin="commodore"] .field > span, [data-skin="commodore"] fieldset.field > legend, [data-skin="commodore"] .officer-panel > summary, [data-skin="commodore"] .facts dt { font-weight: 600; }
+[data-skin="commodore"] .field input, [data-skin="commodore"] .field select, [data-skin="commodore"] .field textarea,
+[data-skin="commodore"] .club-body form :is(select, textarea, input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="file"])) { min-height: 3rem; padding: 0.7rem 0.8rem; border: 1px solid var(--ink); border-radius: 0; background: var(--surface); }
+[data-skin="commodore"] .check input, [data-skin="commodore"] .choice input { accent-color: var(--c-fill); }
+[data-skin="commodore"] .form, [data-skin="commodore"] .checkout { border: 1px solid var(--line); background: transparent; }
+[data-skin="commodore"] .choice { border-width: 1px; }
+[data-skin="commodore"] .flash { border: 1px solid var(--ink); background: var(--surface); font-weight: 500; }
+[data-skin="commodore"] .flash.bad { border-color: var(--c-warn); color: var(--c-warn); background: var(--surface); }
+[data-skin="commodore"] .tag { padding: 0.1rem 0.6rem; border: 1px solid var(--c-acc); color: var(--c-acc); font-size: 0.84rem; font-weight: 500; }
+[data-skin="commodore"] .tag.warn { border-color: var(--c-warn); color: var(--c-warn); }
+
+/* Lists, notices, tide: hairlines, no boxes except the one urgent notice. */
+[data-skin="commodore"] .event { align-items: center; grid-template-columns: 3.4rem 1fr; }
+[data-skin="commodore"] .event .date { padding: 0; }
+[data-skin="commodore"] .event .date span { display: block; color: var(--muted); }
+[data-skin="commodore"] .event .date b { font-size: 2.1rem; font-weight: 400; line-height: 1.1; }
+[data-skin="commodore"] .notice.urgent { border: 1px solid var(--c-warn); }
+[data-skin="commodore"] .notice.urgent h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.3rem; line-height: 1.2; }
+[data-skin="commodore"] .tide { padding-inline: 0; background: transparent; border-bottom: 1px solid var(--line); border-radius: 0; }
+[data-skin="commodore"] .tide .water { fill: color-mix(in srgb, var(--c-acc) 14%, transparent); stroke: var(--c-acc); stroke-width: 1.5; }
+[data-skin="commodore"] .tide .now { stroke: var(--ink); stroke-width: 1.5; }
+[data-skin="commodore"] .tide text { font-family: var(--font-body); }
+@media (max-width: 40rem) { [data-skin="commodore"] .tide text { font-size: 20px; } }
+
+/* The public home page: the night ground, the photograph leading and fading
+   into it, the burgee in a ringed disk over the photograph's foot. */
+[data-skin="commodore"] .club-body:has(> .hero) {
+  --bg: var(--c-night); --ink: var(--c-paper); --muted: var(--c-night-muted); --line: var(--c-night-line);
+  --surface: color-mix(in srgb, var(--c-paper) 6%, var(--c-night)); --wash: var(--surface); --wash2: var(--surface);
+  --c-acc: var(--c-trim); --c-fill: var(--c-trim); --c-on-fill: var(--c-night); --c-focus: var(--c-trim);
+  --c-warn: color-mix(in srgb, var(--c-warn-base) 40%, var(--c-paper));
+  display: flex; flex-direction: column; padding-top: 0; background: var(--bg); color: var(--ink);
+}
+[data-skin="commodore"]:has(.club-body > .hero) .foot { background: var(--c-night); color: var(--c-night-muted); border-top-color: var(--c-night-line); --c-focus: var(--c-trim); }
+[data-skin="commodore"] .home-photo { order: -1; max-width: none; height: min(44dvh, 24rem); margin: 0; aspect-ratio: auto; }
+[data-skin="commodore"] .home-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(color-mix(in srgb, var(--c-night) 40%, transparent) 0%, color-mix(in srgb, var(--c-night) 7%, transparent) 40%, var(--c-night) 100%); }
+[data-skin="commodore"] .hero { position: relative; z-index: 1; padding-block: 0 2rem; text-align: center; }
+[data-skin="commodore"] .hero > .wrap { max-width: 34rem; display: flex; flex-direction: column; align-items: center; }
+[data-skin="commodore"] .hero-mark { flex: none; display: grid; place-items: center; width: 4.5rem; height: 4.5rem; margin-top: 4rem; border-radius: 50%; background: var(--c-paper); box-shadow: 0 0 0 1px var(--c-night), 0 0 0 2px var(--c-trim); }
+[data-skin="commodore"] .club-body:has(> .home-photo) .hero-mark { margin-top: -3rem; }
+[data-skin="commodore"] .hero-mark .burgee { width: 2.8rem; }
+[data-skin="commodore"] .hero .place { margin: 1.3rem 0 0.7rem; color: var(--muted); font-size: 0.82rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; }
+[data-skin="commodore"] .hero h1 { font-size: clamp(2.1rem, 8.5vw, 3.1rem); line-height: 1.08; }
+[data-skin="commodore"] .hero h1::after { content: ""; display: block; width: 2.8rem; height: 1px; margin: 1.2rem auto 0; background: var(--c-trim); }
+[data-skin="commodore"] .hero .lede { font-family: var(--font-display); color: var(--muted); }
+[data-skin="commodore"] .hero .actions { align-self: stretch; flex-direction: column; flex-wrap: nowrap; gap: 0; margin-top: 1.8rem; }
+[data-skin="commodore"] .hero .actions .btn.go { margin-bottom: 0.7rem; }
+[data-skin="commodore"] .hero .actions .btn.quiet { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.4rem; padding: 0.5rem 0.3rem; border: 0; border-top: 1px solid var(--line); color: var(--c-acc); text-align: left; }
+[data-skin="commodore"] .hero .actions .btn.quiet:last-child { border-bottom: 1px solid var(--line); }
+[data-skin="commodore"] .hero .actions .btn.quiet::after { content: ""; flex: none; width: 0.55rem; height: 0.55rem; margin-right: 0.3rem; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); transition: transform 160ms var(--c-ease); }
+[data-skin="commodore"] .hero .actions .btn.quiet:active { transform: none; background: color-mix(in srgb, var(--c-paper) 7%, transparent); }
+[data-skin="commodore"] .hero-contact { margin-top: 1.2rem; color: var(--muted); }
+@media (max-width: 51.99rem) {
+  /* On a phone the photograph leads: the masthead folds down to the sign-in or member link over its corner. */
+  [data-skin="commodore"]:has(.club-body > .hero) > header { position: relative; z-index: 3; background: none; border-bottom: 0; }
+  [data-skin="commodore"]:has(.club-body > .hero) .masthead { position: absolute; inset: 0 0 auto; justify-content: flex-end; padding: 0.7rem 0.8rem; }
+  [data-skin="commodore"]:has(.club-body > .hero) .masthead > a:first-child, [data-skin="commodore"]:has(.club-body > .hero) .masthead .name-block { display: none; }
+  [data-skin="commodore"]:has(.club-body > .hero) .masthead .who a { padding: 0 0.9rem; background: color-mix(in srgb, var(--c-night) 82%, transparent); }
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-skin="commodore"] .btn:hover { background: color-mix(in srgb, var(--c-fill) 86%, var(--c-on-fill)); }
+  [data-skin="commodore"] .btn.quiet:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+  [data-skin="commodore"] .btn.danger:hover { background: color-mix(in srgb, var(--c-warn) 9%, transparent); }
+  [data-skin="commodore"] .hero .actions .btn.quiet:hover::after { transform: translateX(4px) rotate(45deg); }
+  [data-skin="commodore"] .rows a.event { transition: background-color 160ms ease; }
+  [data-skin="commodore"] .rows a.event:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+  [data-skin="commodore"] .tabs a:hover, [data-skin="commodore"] .masthead .who a:hover { color: var(--c-paper); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-skin="commodore"] .btn, [data-skin="commodore"] .rows a.event, [data-skin="commodore"] .hero .actions .btn.quiet::after { transition: none; }
+  [data-skin="commodore"] .btn:active { transform: none; }
+  [data-skin="commodore"] .hero .actions .btn.quiet:hover::after { transform: rotate(45deg); }
+}
