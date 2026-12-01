@@ -11,7 +11,7 @@ One shared core for member-run boat clubs; each club brings its own look. What i
 - A thread sends its design to the manager before building. The manager flags anything that adds a screen, step, setting, choice or a second home for something, and puts the trade-off to Avi as a pick-one question with the simpler option first.
 - A thread merges its finished work into the working branch, resolving conflicts with work already there, and tells the manager what it pushed and what it verified. When two threads decided the same thing differently, the manager puts it to Avi as one question.
 - Auditors only audit: no edits, no commits. They report with severity, file and line, evidence and a concrete fix. The manager merges reports into one ranked list.
-- The working branch is `claude/sharp-franklin-397sj9` until Avi names another.
+- The working branch is `claude/sharp-franklin-397sj9` until Avi names another. Vercel builds only `main` and the working branch (`vercel.json`, Avi, Dec 1); other `claude/*` branches never deploy, so pushing to them costs nothing.
 
 ## Pushing and merging
 
