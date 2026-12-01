@@ -38,7 +38,7 @@ main { flex: 1; padding-block: 2rem 7rem; }
 .lede { font-size: 1.15rem; line-height: 1.5; max-width: 34rem; color: var(--muted); }
 
 /* Demo notice and look picker: small, out of the way. */
-.demo-bar { background: var(--ink); color: var(--bg); font-size: 0.8rem; padding: 0.4rem 1.5rem; text-align: center; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.2rem 1rem; }
+.demo-bar { background: var(--ink); color: var(--bg); font-size: 0.78rem; line-height: 1.35; padding: 0.3rem 1rem; text-align: center; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.2rem 1rem; }
 .demo-bar .looks { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2rem 0.9rem; align-items: center; }
 .demo-bar .looks a { display: inline-flex; align-items: center; min-height: 1.9rem; color: inherit; text-decoration: none; opacity: 0.72; }
 .demo-bar .looks a[aria-current="true"] { opacity: 1; font-weight: 600; text-decoration: underline; text-underline-offset: 0.3em; }
@@ -68,6 +68,17 @@ main { flex: 1; padding-block: 2rem 7rem; }
   main { padding-block: 3rem 4rem; }
   .masthead, .tabs { padding-inline: max(1.5rem, calc((100% - 61rem) / 2)); }
 }
+/* On a wide screen the masthead and the tabs are one slim ribbon: mark and
+   name on the left, sections in the middle, the member's name on the right. */
+@media (min-width: 75rem) {
+  .club > header { display: flex; align-items: center; gap: 2rem; padding-inline: max(2rem, calc((100% - 76rem) / 2)); border-bottom: 1px solid var(--line); }
+  .club > header .masthead { display: contents; }
+  .club > header .name-block { flex: 0 1 auto; }
+  .club > header .who { order: 2; }
+  .club > header .tabs { order: 1; margin-left: auto; gap: 1.6rem; padding: 0; border: 0; }
+  .club > header .tabs a { min-height: 4.75rem; font-size: 0.92rem; }
+  .club > header .tabs a::before { bottom: 0; }
+}
 .foot { padding: 2rem 1.5rem 7rem; font-size: 0.88rem; color: var(--muted); border-top: 1px solid var(--line); }
 .foot nav { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin-top: 0.5rem; }
 .foot nav a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
@@ -76,6 +87,13 @@ main { flex: 1; padding-block: 2rem 7rem; }
 /* Controls: one filled button per screen, the rest quiet. */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3.25rem; padding: 0.55rem 1.45rem; border: 1px solid var(--ink); border-radius: var(--radius); background: var(--ink); color: var(--bg); font-size: 1rem; font-weight: 500; line-height: 1.3; letter-spacing: -0.005em; text-align: center; text-decoration: none; cursor: pointer; transition: background-color 160ms ease, border-color 160ms ease, transform 120ms ease; }
 .btn:active { transform: scale(0.985); }
+.btn:hover { background: color-mix(in srgb, var(--ink) 86%, var(--bg)); }
+.btn.go:hover { background: color-mix(in srgb, var(--accent) 88%, var(--ink)); border-color: color-mix(in srgb, var(--accent) 88%, var(--ink)); }
+.btn.quiet:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.btn.danger:hover { background: color-mix(in srgb, var(--warn, #B42318) 8%, transparent); }
+/* A button that carries a line of explanation under its label (the demo's "enter as"). */
+.btn.entry { display: flex; width: 100%; flex-direction: column; align-items: flex-start; gap: 0.15rem; padding: 0.95rem 1.25rem; border-radius: var(--panel-radius); text-align: left; text-transform: none; letter-spacing: -0.005em; font-size: 1.02rem; }
+.btn.entry > span { font-weight: 400; font-size: 0.92rem; opacity: 0.88; }
 .club .btn { text-decoration: none; }
 .btn.go { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .btn.quiet { background: transparent; border-color: var(--strong-line); color: var(--ink); }
@@ -152,7 +170,8 @@ fieldset.field > legend { font-size: 0.92rem; font-weight: 500; margin-bottom: 0
 .tide svg { width: 100%; height: auto; margin-top: 0.9rem; overflow: visible; }
 .tide .water { fill: color-mix(in srgb, var(--brand) 9%, transparent); stroke: var(--brand); stroke-width: 1.5; }
 .tide .now { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 3; }
-.tide text { font-family: var(--font-body); font-size: 14px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.tide text { font-family: var(--font-body); font-size: 15px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 39.99rem) { .tide text { font-size: 23px; } }
 .tide .later { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin-top: 0.6rem; font-size: 0.88rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* Home */
@@ -171,6 +190,15 @@ fieldset.field > legend { font-size: 0.92rem; font-weight: 500; margin-bottom: 0
 .home-photo img { object-fit: cover; }
 .cols { display: grid; gap: 2.75rem; }
 @media (min-width: 52rem) { .cols { grid-template-columns: 1.15fr 1fr; gap: 4rem; align-items: start; } }
+
+/* This week on a wide screen: the week on the left, the water on the right. */
+@media (min-width: 64rem) {
+  .week { max-width: 64rem; display: grid; grid-template-columns: minmax(0, 1fr) 19rem; column-gap: 4.5rem; align-items: start; }
+  .week > * { grid-column: 1; }
+  .week > .boater { grid-column: 2; grid-row: 1; margin-top: 0.6rem; }
+  .week > .tide { grid-column: 2; grid-row: 2 / span 6; margin-top: 1.5rem; }
+  .week > .tide text { font-size: 28px; }
+}
 
 /* Officer panels, club pages, facts */
 .officer-panel { border-top: 1px solid var(--line); padding: 0; }

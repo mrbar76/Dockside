@@ -41,9 +41,9 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
           <div className="stack" style={{ "--gap": "0.6rem" } as React.CSSProperties}>
             {pick.map(({ m, why }) => (
               <form key={m.id} action={demoEnter.bind(null, slug, m.id)}>
-                <SubmitButton className="btn go" busy="Signing in…" style={{ width: "100%", textAlign: "left" }}>
+                <SubmitButton className="btn go entry" busy="Signing in…">
                   Enter as {why.split("|")[0]}
-                  <span style={{ display: "block", fontWeight: 400, fontSize: "0.9rem" }}>{m.firstName} {m.lastName}. {why.split("|")[1]}</span>
+                  <span>{m.firstName} {m.lastName}. {why.split("|")[1]}</span>
                 </SubmitButton>
               </form>
             ))}
