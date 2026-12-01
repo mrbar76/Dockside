@@ -1,6 +1,5 @@
 import Link from "next/link";
-import "@fontsource-variable/bodoni-moda/wght.css";
-import "@fontsource-variable/bodoni-moda/wght-italic.css";
+import "@fontsource/marcellus/400.css";
 import "@fontsource-variable/jost/wght.css";
 import "./dockside.css";
 
