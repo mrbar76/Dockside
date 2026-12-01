@@ -11,7 +11,7 @@
 .ds :focus-visible { outline: 2px solid var(--ds-brass); outline-offset: 4px; }
 
 .ds-hero { position: relative; flex: none; height: min(50dvh, 27rem); }
-.ds-hero img { object-fit: cover; object-position: 16% 45%; }
+.ds-hero img { object-fit: cover; object-position: 64% 45%; }
 .ds-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0A121C99 0%, #0A121C22 38%, var(--ds-night) 100%); }
 .ds-hero.bare { height: 9.5rem; }
 .ds-hero.bare::after { display: none; }
