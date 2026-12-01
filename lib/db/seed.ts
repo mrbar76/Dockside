@@ -18,8 +18,8 @@ async function sampleDoc(clubId: string, slug: string, d: { title: string; categ
 
 // Each demo club keeps its mark (burgee colors, and MRBYC's own swoosh) and a
 // template. The theme is built from those, the same way a new club's would be.
-const mrbycLook = templateFor("chart")!.build({ burgee: ["#F8D50D", "#253D95", "#253D95"], burgeeStyle: "swoosh" });
-const harborLook = templateFor("signal")!.build({ burgee: ["#FFD100", "#0057B8", "#E4002B"] });
+const mrbycLook = templateFor("harbour")!.build({ burgee: ["#F8D50D", "#253D95", "#253D95"], burgeeStyle: "swoosh" });
+const harborLook = templateFor("ensign")!.build({ burgee: ["#FFD100", "#0057B8", "#E4002B"] });
 
 const at = (days: number, hour: number, minute = 0) => {
   const d = new Date();
@@ -64,6 +64,7 @@ async function main() {
       tagline: "A working boat club on the Mianus River in Cos Cob.",
       about: "Members run this club themselves. They keep the docks, haul the boats and cook the chili. This page is a demonstration with made-up people and events.",
       theme: mrbycLook, settings: {
+        founded: 1913,
         fees: { initiation: 300, dues: 165, payTo: "MRBYC", mailTo: "MRBYC, Attn: Membership, 98 Strickland Road, Cos Cob, CT 06807", treasurer: "the Treasurer" },
         duesRule: { dueMonthDay: "03-01", lateFeePct: 20, lapseMonthDay: "04-01" },
         committees: ["House Committee", "Membership", "Ways & Means", "Pump Out & Marine Facilities", "Social & Entertainment", "Children's Events", "Annual Bluefish Tournament", "Tidewatcher e-newsletter"],
@@ -138,7 +139,7 @@ async function main() {
       slug: "harbor-point", name: "Harbor Point Sailing Club", shortName: "HPSC",
       tagline: "Small boats, short races, long lunches.",
       about: "Harbor Point is a made-up club. It exists to show a second look on the same core.",
-      theme: harborLook, settings: { place: "Harbor Point, Long Island Sound", noaaStation: "8516945", contactEmail: "hello@example.com", demo: true },
+      theme: harborLook, settings: { place: "Harbor Point, Long Island Sound", founded: 1952, noaaStation: "8516945", contactEmail: "hello@example.com", demo: true },
     },
     [
       { first: "Rhea", last: "Lindqvist", role: "officer", title: "Commodore", boat: "Kestrel", type: "sail", exp: "seasoned" },

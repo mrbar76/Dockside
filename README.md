@@ -32,15 +32,16 @@ Nothing in `app/[club]` or `components` knows which club it is drawing.
 | 2. Skin | Layout treatment: mastheads, date blocks, notice styling | `app/skins.css`, one block per skin |
 | 3. Custom | A wholly separate front end | reads `/api/v1/[club]/this-week` |
 
-Levels 1 and 2 come as templates (`lib/core/templates.ts`): Chart, Burgee,
-Log, Signal and Commodore, each recolored from a club's own burgee with a
-contrast check. A club stores one finished theme; its skin names the template.
+Levels 1 and 2 come as three looks (`lib/core/templates.ts`, chosen Dec 1):
+Harbour (light, photo-led), Evening (dark, serif headlines) and Ensign (the
+burgee as flat fields of color), each recolored from a club's own burgee
+with a contrast check. A club stores one finished theme; its skin names the template.
 Before go-live (demo mode) the bar at the top lets anyone try every template on
 that phone, and an officer keeps one with "Use this look". A custom look is
 ordered from Dockside and stays the club's own.
 
-The demo seeds two clubs to prove it: `mrbyc` (skin `chart`) and the made-up
-`harbor-point` (skin `signal`). A design change for one club is a data edit or
+The demo seeds two clubs to prove it: `mrbyc` (look `harbour`) and the made-up
+`harbor-point` (look `ensign`). A design change for one club is a data edit or
 one CSS block. The core is untouched.
 
 ## Club separation

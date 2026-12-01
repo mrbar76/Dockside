@@ -17,10 +17,28 @@ async function main() {
   if (!club?.settings.demo) return;
   // A look kept later from the preview bar already carries the real burgee, so it stays.
   const b = club.theme.burgee.map((c) => c.toUpperCase());
-  if (b.join() !== MRBYC_MARK.burgee.join() || club.theme.burgeeStyle !== "swoosh") {
+  if (b.join() !== MRBYC_MARK.burgee.join() || club.theme.burgeeStyle !== "swoosh" || !templateFor(club.theme.skin)) {
     console.log(`demo-upgrade: MRBYC look before repair: ${JSON.stringify(club.theme)}`);
-    await db.update(s.clubs).set({ theme: templateFor("chart")!.build(MRBYC_MARK) }).where(eq(s.clubs.id, club.id));
-    console.log("demo-upgrade: MRBYC look rebuilt from its real burgee");
+    await db.update(s.clubs).set({ theme: templateFor("harbour")!.build(MRBYC_MARK) }).where(eq(s.clubs.id, club.id));
+    console.log("demo-upgrade: MRBYC look rebuilt as Harbour from its real burgee");
+  }
+  // MRBYC was founded in 1913 (Avi, Dec 1); its dateline shows it.
+  if (!club.settings.founded) {
+    club.settings = { ...club.settings, founded: 1913 };
+    await db.update(s.clubs).set({ settings: club.settings }).where(eq(s.clubs.id, club.id));
+    console.log("demo-upgrade: MRBYC demo founded 1913");
+  }
+  const [hp] = await db.select().from(s.clubs).where(eq(s.clubs.slug, "harbor-point"));
+  // Looks retired on Dec 1 (Chart, Burgee, Log, Signal, Commodore): Harbor Point moves to Ensign.
+  if (hp?.settings.demo && !templateFor(hp.theme.skin)) {
+    console.log(`demo-upgrade: Harbor Point look before move: ${JSON.stringify(hp.theme)}`);
+    await db.update(s.clubs).set({ theme: templateFor("ensign")!.build(hp.theme) }).where(eq(s.clubs.id, hp.id));
+    console.log("demo-upgrade: Harbor Point look rebuilt as Ensign");
+  }
+  // The made-up Harbor Point demo carries a founding year, so its dateline shows.
+  if (hp?.settings.demo && !hp.settings.founded) {
+    await db.update(s.clubs).set({ settings: { ...hp.settings, founded: 1952 } }).where(eq(s.clubs.id, hp.id));
+    console.log("demo-upgrade: Harbor Point demo founded 1952");
   }
   if (await hasMrbycYear(club.id)) return;
   await db.update(s.clubs).set({ settings: { ...club.settings, duesRule: { dueMonthDay: "03-01", lateFeePct: 20, lapseMonthDay: "04-01" }, fees: { ...club.settings.fees!, treasurer: "the Treasurer" } } }).where(eq(s.clubs.id, club.id));

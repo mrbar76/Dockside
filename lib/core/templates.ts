@@ -4,9 +4,10 @@
 // template it came from. Recolouring happens here, in the backend, with a
 // contrast check, so no officer ever chooses a hex value.
 //
-// The mixing partners below were set so that MRBYC's burgee (blue #253D95,
-// yellow #F8D50D) gives back exactly the looks drawn for it by hand; another
-// club gets the same treatment tinted from its own colors.
+// Three looks (Avi, Dec 1): Harbour (light, photo-led), Evening (the clubhouse
+// after dark) and Ensign (the burgee as flat fields of color). Each takes the
+// club's colors in one or two places only; everything else is fixed, so a club
+// with awkward colors still gets a finished site.
 import type { Skin, Theme } from "./theme";
 
 export type Mark = Pick<Theme, "burgee" | "burgeeStyle">;
@@ -24,6 +25,8 @@ export const luminance = (h: string) => {
 export const contrast = (a: string, b: string) => { const x = luminance(a), y = luminance(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 /** Darken a color step by step until it reads on `bg` at the given ratio. */
 export const readable = (c: string, bg: string, ratio = 4.5) => { let t = 0, o = c.toUpperCase(); while (contrast(o, bg) < ratio && t < 1) { t += 0.05; o = mix(c, "#000000", t); } return o; };
+/** Lighten a color step by step until it reads on a dark `bg`. */
+export const glowing = (c: string, bg: string, ratio = 4.5) => { let t = 0, o = c.toUpperCase(); while (contrast(o, bg) < ratio && t < 1) { t += 0.05; o = mix(c, "#FFFFFF", t); } return o; };
 /** Text color that sits on a fill: the paper color or near-black, whichever reads better. */
 const on = (fill: string, light = "#FFFFFF", dark = "#111111") => (contrast(fill, light) >= contrast(fill, dark) ? light : dark);
 
@@ -37,89 +40,61 @@ export function burgeeRoles(burgee: Theme["burgee"]) {
   return { dark, bright, third };
 }
 
-const caslon = "'Libre Caslon Text', Georgia, serif";
-const atkinson = "'Atkinson Hyperlegible Next Variable', system-ui, sans-serif";
+const geist = "'Geist Variable', 'Helvetica Neue', Arial, system-ui, sans-serif";
+const newsreader = "'Newsreader Variable', Georgia, 'Times New Roman', serif";
+const mono = "ui-monospace, 'SF Mono', Menlo, monospace";
 
 export const TEMPLATES: Template[] = [
   {
-    skin: "chart", label: "Chart",
-    blurb: "The harbor as a paper chart: buff land, shoal-blue water, magenta for what a skipper must not miss.",
+    skin: "harbour", label: "Harbour",
+    blurb: "The club's own photograph and plain, confident type. White paper, the club's color used once.",
     build: (m) => {
       const { dark } = burgeeRoles(m.burgee);
-      const brand = readable(dark, "#FFFFFF"), bg = "#FBFAF4";
-      return {
-        skin: "chart",
-        colors: {
-          bg, surface: "#FFFFFF", ink: readable(mix(dark, "#111927", 0.5), bg, 7), muted: readable(mix(dark, "#75795B", 0.5), bg), line: "#8FA7BF",
-          brand, onBrand: on(brand), accent: "#A3195B", onAccent: "#FFFFFF", wash: "#D4E6EF", wash2: "#F1E6BE",
-        },
-        fonts: { display: caslon, body: atkinson }, radius: "2px", ...mark(m),
-      };
-    },
-  },
-  {
-    skin: "burgee", label: "Burgee",
-    blurb: "The club's own colors at full strength, with its initials flown in signal flags.",
-    build: (m) => {
-      const { dark, bright } = burgeeRoles(m.burgee);
       const brand = readable(dark, "#FFFFFF");
+      const ink = readable(mix(dark, "#0B0E14", 0.78), "#FFFFFF", 12);
       return {
-        skin: "burgee",
+        skin: "harbour",
         colors: {
-          bg: "#FFFFFF", surface: "#FFFFFF", ink: readable(mix(dark, "#020610", 0.6), "#FFFFFF", 7), muted: readable(mix(dark, "#63635F", 0.5), "#FFFFFF"),
-          line: mix(dark, "#F2F5FA", 0.8), brand, onBrand: on(brand), accent: brand, onAccent: on(brand),
-          wash: mix(bright, "#FFF5B9", 0.95), wash2: mix(dark, "#F2F5FC", 0.95), highlight: bright, onHighlight: on(bright, "#FFFFFF", readable(mix(dark, "#020610", 0.6), "#FFFFFF", 7)),
+          bg: "#FFFFFF", surface: "#FFFFFF", ink, muted: readable(mix(ink, "#8A8F98", 0.55), "#FFFFFF"), line: mix(ink, "#FFFFFF", 0.88),
+          brand, onBrand: on(brand), accent: brand, onAccent: on(brand), wash: mix(dark, "#FFFFFF", 0.93), wash2: mix(ink, "#FFFFFF", 0.96),
+          warn: "#B42318",
         },
-        fonts: { display: "'Young Serif', Georgia, serif", body: atkinson }, radius: "8px", ...mark(m), hoist: true,
+        fonts: { display: geist, body: geist, mono }, radius: "999px", ...mark(m),
       };
     },
   },
   {
-    skin: "log", label: "Log",
-    blurb: "The week as a ship's log: ruled lines, a red margin, entries typed in, the urgent ones highlighted.",
+    skin: "evening", label: "Evening",
+    blurb: "The clubhouse after dark: the club's color taken deep, a serif headline, its brightest color as the only light.",
     build: (m) => {
       const { dark, bright } = burgeeRoles(m.burgee);
-      const brand = readable(dark, "#FFFFFF"), bg = "#FBF8EF";
+      const night = mix(dark, "#04060A", 0.8), paper = "#EEEAE1";
+      const light = glowing(bright === dark ? "#D9B95B" : bright, night, 5.5);
       return {
-        skin: "log",
+        skin: "evening",
         colors: {
-          bg, surface: "#FFFDF7", ink: readable(mix(dark, "#1A1A02", 0.55), bg, 7), muted: readable(mix(dark, "#8D855F", 0.5), bg), line: "#BFD0E0",
-          brand, onBrand: on(brand), accent: "#B3261E", onAccent: "#FFFFFF", wash: mix(bright, "#FDF9F0", 0.55), wash2: "#EEF3F8",
+          bg: night, surface: mix(night, paper, 0.05), ink: paper, muted: mix(paper, night, 0.36), line: mix(paper, night, 0.84),
+          brand: light, onBrand: on(light), accent: light, onAccent: on(light), wash: mix(night, paper, 0.07), wash2: mix(night, paper, 0.04),
+          trim: light, warn: glowing("#E5484D", night, 4.5),
         },
-        fonts: { display: "'Zilla Slab', Georgia, serif", body: atkinson, mono: "'Courier Prime', 'Courier New', monospace" }, radius: "0px", ...mark(m),
+        fonts: { display: newsreader, body: geist, mono }, radius: "0px", ...mark(m),
       };
     },
   },
   {
-    skin: "signal", label: "Signal",
-    blurb: "Borrowed from code flags: flat colors, heavy black edges, wide letters you can read from the far dock.",
+    skin: "ensign", label: "Ensign",
+    blurb: "Swiss and graphic: the burgee as one big field of color, heavy type, black on white for everything else.",
     build: (m) => {
       const { dark, bright, third } = burgeeRoles(m.burgee);
-      const accent = third ?? "#E4002B";
+      const second = bright === dark ? (third ?? "#E4002B") : bright;
       return {
-        skin: "signal",
+        skin: "ensign",
         colors: {
-          bg: "#FFFFFF", surface: "#FFFFFF", ink: "#000000", muted: "#3D3D3D", line: "#000000",
-          brand: dark, onBrand: on(dark), accent, onAccent: on(accent), wash: bright, wash2: "#F1F1F1",
+          bg: "#FFFFFF", surface: "#FFFFFF", ink: "#0E0F11", muted: "#5E626A", line: "#E4E4E4",
+          brand: dark, onBrand: on(dark), accent: readable(dark, "#FFFFFF"), onAccent: on(readable(dark, "#FFFFFF")), wash: "#F3F3F2", wash2: "#F8F8F7",
+          highlight: second, onHighlight: on(second), warn: "#B42318",
         },
-        fonts: { display: "'Archivo Variable', system-ui, sans-serif", body: "'Archivo Variable', system-ui, sans-serif" }, radius: "0px", ...mark(m),
-      };
-    },
-  },
-  {
-    skin: "commodore", label: "Commodore",
-    blurb: "Night outside, ivory inside: the club's color taken deep with brass for the public face, ivory paper once a member is in.",
-    build: (m) => {
-      const { dark } = burgeeRoles(m.burgee);
-      const night = mix(dark, "#000405", 0.7), paper = "#F6F2E8";
-      return {
-        skin: "commodore",
-        colors: {
-          bg: paper, surface: "#FFFDF8", ink: night, muted: readable(mix(dark, "#777353", 0.5), paper), line: "#CFC8B6",
-          brand: night, onBrand: paper, accent: "#7C6220", onAccent: paper, wash: "#EFE9D9", wash2: "#EFE9D9",
-          trim: "#D9B95B", warn: "#A8402B",
-        },
-        fonts: { display: "'Marcellus', 'Optima', 'Palatino Linotype', Georgia, serif", body: "'Jost Variable', system-ui, sans-serif" }, radius: "0px", ...mark(m),
+        fonts: { display: geist, body: geist, mono }, radius: "0px", ...mark(m),
       };
     },
   },

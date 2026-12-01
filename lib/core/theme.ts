@@ -4,7 +4,7 @@
 //   3. custom  - a separate front end reading /api/v1 (same core underneath)
 import type { CSSProperties } from "react";
 
-export type Skin = "chart" | "signal" | "burgee" | "log" | "commodore";
+export type Skin = "harbour" | "evening" | "ensign";
 
 export type Theme = {
   skin: Skin;
@@ -19,7 +19,6 @@ export type Theme = {
   radius: string;
   burgee: [string, string, string]; // field, device, hoist stripe
   burgeeStyle?: "pennant" | "swoosh"; // swoosh: the club's own mark, a band sweeping to the fly
-  hoist?: boolean; // string the club's initials in code flags under the masthead
 };
 
 export type ClubSettings = {
@@ -28,6 +27,7 @@ export type ClubSettings = {
   nwsPoint?: [number, number]; // lat, lng for the National Weather Service wind forecast
   vhf?: string; // radio channel the club monitors, e.g. "VHF 9"
   address?: string;
+  founded?: number; // the year the club was founded; shown as "Est. 1938" where a look has a dateline. Unset shows nothing.
   contactEmail?: string;
   // Membership: what the paper form asks for, kept as data so each club differs.
   fees?: { initiation: number; dues: number; payTo?: string; mailTo?: string; treasurer?: string };
@@ -49,4 +49,15 @@ export function themeVars(t: Theme): CSSProperties {
     "--font-display": t.fonts.display, "--font-body": t.fonts.body, "--font-mono": t.fonts.mono ?? "ui-monospace, monospace", "--radius": t.radius,
     ...(t.colors.highlight ? { "--highlight": t.colors.highlight, "--on-highlight": t.colors.onHighlight ?? t.colors.ink } : {}),
   } as CSSProperties;
+}
+
+// Words that name what kind of club it is. A look that sets the name as a
+// wordmark over a dateline splits it before the first of these:
+// "Mianus River" over "Boat & Yacht Club". The split is made only when the
+// name ends with what it is (Club, Association...); otherwise it stays whole.
+const KIND = /\s(?=(?:Boat|Yacht|Sailing|Rowing|Racing|Cruising|Boating|Canoe|Kayak|Corinthian|Power Squadron|Marina|Club|Association)\b)/;
+export function nameParts(name: string): { lead: string; kind: string } {
+  const i = name.search(KIND);
+  const ends = /\b(?:Club|Association|Squadron|Marina)$/.test(name);
+  return i > 0 && ends ? { lead: name.slice(0, i), kind: name.slice(i + 1) } : { lead: name, kind: "" };
 }

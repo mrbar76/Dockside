@@ -33,7 +33,7 @@ export function ThisWeekView({ club, data, tides, viewer, mode, now, wind = null
     : openEvent ? { href: `${base}/calendar/${openEvent.id}`, label: `Sign up: ${openEvent.title}` }
     : { href: `${base}/calendar`, label: "See the calendar" };
   return (
-    <div className="wrap stack" style={{ "--gap": "1.5rem" } as React.CSSProperties}>
+    <div className="wrap stack week" style={{ "--gap": "1.5rem" } as React.CSSProperties}>
       <header>
         <h1>This week</h1>
         <p className="muted">

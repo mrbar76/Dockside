@@ -1,7 +1,7 @@
 /* Dockside's own look, for the pages that belong to no club: the front door
    and the not-found page. Midnight and brass. Club pages never use this. */
 .ds {
-  --ds-night: #0A121C; --ds-ivory: #F2EEE4; --ds-brass: #D8BC7A; --ds-mist: #B9C1CB; --ds-rule: #2B3644;
+  --ds-night: #0A121C; --ds-ivory: #F2EEE4; --ds-brass: #C8A96A; --ds-mist: #B9C1CB; --ds-rule: #2B3644;
   --ds-display: "Marcellus", "Optima", "Palatino Linotype", Georgia, serif;
   --ds-text: "Jost Variable", system-ui, sans-serif;
   --ds-ease: cubic-bezier(0.23, 1, 0.32, 1);
@@ -19,6 +19,7 @@
 .ds-brand {
   position: absolute; z-index: 1; inset: calc(1.4rem + env(safe-area-inset-top, 0px)) 0 auto; text-align: center;
   color: var(--ds-brass); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; text-indent: 0.3em;
+  text-shadow: 0 1px 10px rgba(10, 18, 28, 0.7);
 }
 .ds-mono {
   width: 2.5rem; height: 2.5rem; margin: 0 auto 0.6rem; display: grid; place-items: center;
@@ -68,4 +69,19 @@
 }
 @media (max-width: 55.99rem) { .ds-side { display: contents; } .ds-side > .ds-brand { display: none; } }
 @media (min-width: 56rem) { .ds-hero .ds-brand { display: none; } }
+/* Phone: the photograph is the whole page. The brand sits at its head, the
+   words and the club list lie over its foot on a deep gradient. */
+@media (max-width: 55.99rem) {
+  .ds:has(> .ds-hero:not(.bare)) { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .ds-hero:not(.bare) { grid-area: 1 / 1; height: auto; min-height: 100dvh; }
+  .ds-hero:not(.bare)::after { background: linear-gradient(#0A121C8C 0%, #0A121C00 22%, #0A121C33 42%, #0A121CEE 70%, var(--ds-night) 100%); }
+  .ds-hero:not(.bare) .ds-mono { display: none; }
+  .ds-hero:not(.bare) .ds-brand { color: var(--ds-ivory); font-size: 0.8rem; letter-spacing: 0.42em; text-indent: 0.42em; }
+  .ds-hero:not(.bare) ~ .ds-side .ds-body { grid-area: 1 / 1; align-self: end; margin: 0 auto; padding: 8rem 1.4rem calc(2.4rem + env(safe-area-inset-bottom, 0px)); }
+  .ds-hero:not(.bare) ~ .ds-side h1 { text-align: left; }
+  .ds-hero:not(.bare) ~ .ds-side .ds-orn { display: none; }
+  .ds-hero:not(.bare) ~ .ds-side ul { margin-top: 1.1rem; border-top: 1px solid #F2EEE433; }
+  .ds-hero:not(.bare) ~ .ds-side .ds-row { border-bottom-color: #F2EEE433; }
+  .ds-hero:not(.bare) ~ .ds-side .ds-say { text-align: left; }
+}
 @media (prefers-reduced-motion: reduce) { .ds-row, .ds-chev { transition: none; } .ds-row:hover .ds-chev { transform: rotate(45deg); } }

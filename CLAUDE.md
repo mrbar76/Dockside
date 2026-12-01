@@ -39,7 +39,7 @@ One shared core for member-run boat clubs; each club brings its own look. What i
 
 - Nothing in `app/[club]` or `components` knows which club it is drawing. No club names, slugs or club-specific branches in shared code.
 - A look changes at one of three levels only: tokens in `clubs.theme` (`lib/core/theme.ts`), a skin block in `app/skins.css`, or a separate front end on `/api/v1/[club]/this-week`.
-- A design change is checked in both demo clubs (`mrbyc`, skin `chart`; `harbor-point`, skin `signal`), phone and desktop.
+- A design change is checked in both demo clubs (`mrbyc`, look `harbour`; `harbor-point`, look `ensign`), in all three looks (Harbour, Evening, Ensign), phone and desktop.
 
 ## Club separation and data safety
 

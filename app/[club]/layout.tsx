@@ -5,7 +5,6 @@ import { getClub, requireClub } from "@/lib/core/clubs";
 import { themeVars } from "@/lib/core/theme";
 import { getViewer } from "@/lib/core/viewer";
 import { Burgee } from "@/components/Burgee";
-import { FlagHoist } from "@/components/FlagHoist";
 import { effectiveTheme, lookCookie, looksFor } from "@/lib/core/looks";
 import { getStationPosition } from "@/lib/core/tides";
 import { Tabs } from "@/components/Tabs";
@@ -78,8 +77,6 @@ export default async function ClubLayout({ children, params }: LayoutProps<"/[cl
             {viewer ? <Link href={`${base}/me`}>{viewer.member.firstName}</Link> : <Link href={`${base}/sign-in`}>Sign in</Link>}
           </span>
         </div>
-        <div className="neatline" aria-hidden="true" />
-        {theme.hoist && <FlagHoist word={club.shortName} />}
         <Tabs items={tabs} />
       </header>
       <main className="club-body">{children}</main>
