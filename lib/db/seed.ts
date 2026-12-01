@@ -18,8 +18,8 @@ async function sampleDoc(clubId: string, slug: string, d: { title: string; categ
 
 // Each demo club keeps its mark (burgee colors, and MRBYC's own swoosh) and a
 // template. The theme is built from those, the same way a new club's would be.
-const mrbycLook = templateFor("chart")!.build({ burgee: ["#F8D50D", "#253D95", "#253D95"], burgeeStyle: "swoosh" });
-const harborLook = templateFor("signal")!.build({ burgee: ["#FFD100", "#0057B8", "#E4002B"] });
+const mrbycLook = templateFor("harbour")!.build({ burgee: ["#F8D50D", "#253D95", "#253D95"], burgeeStyle: "swoosh" });
+const harborLook = templateFor("ensign")!.build({ burgee: ["#FFD100", "#0057B8", "#E4002B"] });
 
 const at = (days: number, hour: number, minute = 0) => {
   const d = new Date();

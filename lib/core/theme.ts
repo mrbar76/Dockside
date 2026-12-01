@@ -4,7 +4,7 @@
 //   3. custom  - a separate front end reading /api/v1 (same core underneath)
 import type { CSSProperties } from "react";
 
-export type Skin = "chart" | "signal" | "burgee" | "log" | "commodore";
+export type Skin = "harbour" | "evening" | "ensign";
 
 export type Theme = {
   skin: Skin;
@@ -19,7 +19,6 @@ export type Theme = {
   radius: string;
   burgee: [string, string, string]; // field, device, hoist stripe
   burgeeStyle?: "pennant" | "swoosh"; // swoosh: the club's own mark, a band sweeping to the fly
-  hoist?: boolean; // string the club's initials in code flags under the masthead
 };
 
 export type ClubSettings = {

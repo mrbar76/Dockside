@@ -17,13 +17,18 @@ async function main() {
   if (!club?.settings.demo) return;
   // A look kept later from the preview bar already carries the real burgee, so it stays.
   const b = club.theme.burgee.map((c) => c.toUpperCase());
-  if (b.join() !== MRBYC_MARK.burgee.join() || club.theme.burgeeStyle !== "swoosh") {
+  if (b.join() !== MRBYC_MARK.burgee.join() || club.theme.burgeeStyle !== "swoosh" || !templateFor(club.theme.skin)) {
     console.log(`demo-upgrade: MRBYC look before repair: ${JSON.stringify(club.theme)}`);
-    await db.update(s.clubs).set({ theme: templateFor("chart")!.build(MRBYC_MARK) }).where(eq(s.clubs.id, club.id));
-    console.log("demo-upgrade: MRBYC look rebuilt from its real burgee");
+    await db.update(s.clubs).set({ theme: templateFor("harbour")!.build(MRBYC_MARK) }).where(eq(s.clubs.id, club.id));
+    console.log("demo-upgrade: MRBYC look rebuilt as Harbour from its real burgee");
   }
   // The made-up Harbor Point demo carries a founding year, so its dateline shows.
   const [hp] = await db.select().from(s.clubs).where(eq(s.clubs.slug, "harbor-point"));
+  // Looks retired on Dec 1 (Chart, Burgee, Log, Signal, Commodore): Harbor Point moves to Ensign.
+  if (hp?.settings.demo && !templateFor(hp.theme.skin)) {
+    await db.update(s.clubs).set({ theme: templateFor("ensign")!.build(hp.theme) }).where(eq(s.clubs.id, hp.id));
+    console.log("demo-upgrade: Harbor Point look rebuilt as Ensign");
+  }
   if (hp?.settings.demo && !hp.settings.founded) {
     await db.update(s.clubs).set({ settings: { ...hp.settings, founded: 1952 } }).where(eq(s.clubs.id, hp.id));
     console.log("demo-upgrade: Harbor Point demo founded 1952");

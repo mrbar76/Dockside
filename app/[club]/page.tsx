@@ -44,14 +44,14 @@ export default async function ClubHome({ params }: PageProps<"/[club]">) {
           {/* One name, in two parts a skin can set apart (wordmark over dateline); read as one line everywhere else. */}
           <h1>
             <span className="hero-name">{lead}</span>{kind && <> <span className="hero-kind">{kind}</span></>}
-            {club.settings.founded && <span className="hero-est">{kind ? " · " : " "}Est. {club.settings.founded}</span>}
+            {club.settings.founded && <span className="hero-est"><span className="sr-only">, </span>Est. {club.settings.founded}</span>}
           </h1>
           <p className="lede">{club.tagline}</p>
           <div className="actions">
             {viewer
               ? <Link className="btn go" href={`${base}/this-week`}>See this week</Link>
               : <Link className="btn go" href={`${base}/join`}>Join the club</Link>}
-            <Link className="btn quiet" href={viewer ? `${base}/calendar` : `${base}/this-week`}>{viewer ? "Calendar" : "What's on this week"}</Link>
+            <Link className="btn quiet" href={viewer ? `${base}/calendar` : `${base}/this-week`}>{viewer ? "Calendar" : "This week"}</Link>
             {!viewer && <Link className="btn quiet" href={`${base}/sign-in`}>Member sign in</Link>}
           </div>
           <p className="small hero-contact">

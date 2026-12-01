@@ -16,6 +16,8 @@ export const lookCookie = (slug: string) => `look_${slug}`;
 
 /** The look to draw: the template tried on this phone, else the club's own stored look. */
 export function effectiveTheme(club: Pick<Club, "settings" | "theme">, picked?: string): Theme {
-  if (!picked || !club.settings.demo || picked === club.theme.skin) return club.theme;
-  return templateFor(picked)?.build(club.theme) ?? club.theme;
+  // A theme stored under a look that has since been retired is redrawn as Harbour, keeping the club's mark.
+  const own = templateFor(club.theme.skin) ? club.theme : TEMPLATES[0].build(club.theme);
+  if (!picked || !club.settings.demo || picked === own.skin) return own;
+  return templateFor(picked)?.build(club.theme) ?? own;
 }
