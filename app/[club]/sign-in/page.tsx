@@ -66,7 +66,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
             <input type="hidden" name="email" value={email} />
             <input type="hidden" name="next" value={next} />
             <label className="field"><span>6-digit code</span>
-              <input name="code" required inputMode="numeric" autoComplete="one-time-code" pattern="[0-9 ]{6,7}" maxLength={7} defaultValue={code} style={{ fontSize: "1.6rem", letterSpacing: "0.25em" }} />
+              <input name="code" required autoFocus inputMode="numeric" autoComplete="one-time-code" pattern="[0-9 ]{6,7}" maxLength={7} defaultValue={code} style={{ fontSize: "1.6rem", letterSpacing: "0.25em" }} />
             </label>
             <SubmitButton className="btn go" busy="Signing in…">Sign in</SubmitButton>
           </form>
