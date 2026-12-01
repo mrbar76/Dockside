@@ -8,6 +8,7 @@ import { getTides } from "@/lib/core/tides";
 import { getConditions } from "@/lib/core/wind";
 import { getViewer } from "@/lib/core/viewer";
 import { effectiveTheme, lookCookie } from "@/lib/core/looks";
+import { nameParts } from "@/lib/core/theme";
 import { BoaterLine } from "@/components/BoaterLine";
 import { Burgee } from "@/components/Burgee";
 import { EventList } from "@/components/Lists";
@@ -31,6 +32,7 @@ export default async function ClubHome({ params }: PageProps<"/[club]">) {
   ]);
   const base = `/${club.slug}`;
   const photo = "photoId" in home ? home.photoId : null;
+  const { lead, kind } = nameParts(club.name);
   const theme = effectiveTheme(club, (await cookies()).get(lookCookie(club.slug))?.value);
   return (
     <>
@@ -39,8 +41,12 @@ export default async function ClubHome({ params }: PageProps<"/[club]">) {
           {/* The club's mark, for skins that lead the public page with it. Hidden unless a skin shows it. */}
           <span className="hero-mark" aria-hidden="true"><Burgee colors={theme.burgee} style={theme.burgeeStyle} label="" /></span>
           <p className="place">{club.settings.address ?? club.settings.place}</p>
-          <h1>{club.name}</h1>
-          <p className="lede" style={{ marginTop: "0.9rem" }}>{club.tagline}</p>
+          {/* One name, in two parts a skin can set apart (wordmark over dateline); read as one line everywhere else. */}
+          <h1>
+            <span className="hero-name">{lead}</span>{kind && <> <span className="hero-kind">{kind}</span></>}
+            {club.settings.founded && <span className="hero-est">{kind ? " · " : " "}Est. {club.settings.founded}</span>}
+          </h1>
+          <p className="lede">{club.tagline}</p>
           <div className="actions">
             {viewer
               ? <Link className="btn go" href={`${base}/this-week`}>See this week</Link>

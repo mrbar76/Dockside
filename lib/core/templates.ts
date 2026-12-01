@@ -117,7 +117,7 @@ export const TEMPLATES: Template[] = [
         colors: {
           bg: paper, surface: "#FFFDF8", ink: night, muted: readable(mix(dark, "#777353", 0.5), paper), line: "#CFC8B6",
           brand: night, onBrand: paper, accent: "#7C6220", onAccent: paper, wash: "#EFE9D9", wash2: "#EFE9D9",
-          trim: "#D9B95B", warn: "#A8402B",
+          trim: "#C8A96A", warn: "#A8402B",
         },
         fonts: { display: "'Marcellus', 'Optima', 'Palatino Linotype', Georgia, serif", body: "'Jost Variable', system-ui, sans-serif" }, radius: "0px", ...mark(m),
       };

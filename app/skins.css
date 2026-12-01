@@ -185,8 +185,10 @@
 [data-skin="commodore"] .tide text { font-family: var(--font-body); }
 @media (max-width: 40rem) { [data-skin="commodore"] .tide text { font-size: 20px; } }
 
-/* The public home page: the night ground, the photograph leading and fading
-   into it, the burgee in a ringed disk over the photograph's foot. */
+/* The public home page: the night ground. With a photograph, the photograph
+   is the first screen: it runs full height and the words lie over its foot on
+   a deep gradient. The name is set as a wordmark in spaced capitals, with the
+   kind of club and its founding year as a dateline in the trim under it. */
 [data-skin="commodore"] .club-body:has(> .hero) {
   --bg: var(--c-night); --ink: var(--c-paper); --muted: var(--c-night-muted); --line: var(--c-night-line);
   --surface: color-mix(in srgb, var(--c-paper) 6%, var(--c-night)); --wash: var(--surface); --wash2: var(--surface);
@@ -195,42 +197,62 @@
   display: flex; flex-direction: column; padding-top: 0; background: var(--bg); color: var(--ink);
 }
 [data-skin="commodore"]:has(.club-body > .hero) .foot { background: var(--c-night); color: var(--c-night-muted); border-top-color: var(--c-night-line); --c-focus: var(--c-trim); }
-[data-skin="commodore"] .home-photo { order: -1; max-width: none; height: min(44dvh, 24rem); margin: 0; aspect-ratio: auto; }
-[data-skin="commodore"] .home-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(color-mix(in srgb, var(--c-night) 40%, transparent) 0%, color-mix(in srgb, var(--c-night) 7%, transparent) 40%, var(--c-night) 100%); }
-[data-skin="commodore"] .hero { position: relative; z-index: 1; padding-block: 0 2rem; text-align: center; }
+[data-skin="commodore"] .club-body:has(> .home-photo) { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+[data-skin="commodore"] .club-body:has(> .home-photo) > .hero, [data-skin="commodore"] .home-photo { grid-area: 1 / 1; }
+[data-skin="commodore"] .home-photo { max-width: none; height: auto; margin: 0; aspect-ratio: auto; }
+[data-skin="commodore"] .home-photo img { object-position: 38% 50%; }
+[data-skin="commodore"] .home-photo::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(color-mix(in srgb, var(--c-night) 80%, transparent) 0%, color-mix(in srgb, var(--c-night) 62%, transparent) 26%, color-mix(in srgb, var(--c-night) 10%, transparent) 42%, color-mix(in srgb, var(--c-night) 30%, transparent) 50%, color-mix(in srgb, var(--c-night) 94%, transparent) 70%, var(--c-night) 100%);
+}
+[data-skin="commodore"] .hero { position: relative; z-index: 1; padding-block: 0 2rem; }
 [data-skin="commodore"] .hero > .wrap { max-width: 34rem; display: flex; flex-direction: column; align-items: center; }
-[data-skin="commodore"] .hero-mark { flex: none; display: grid; place-items: center; width: 4.5rem; height: 4.5rem; margin-top: 4rem; border-radius: 50%; background: var(--c-paper); box-shadow: 0 0 0 1px var(--c-night), 0 0 0 2px var(--c-trim); }
-[data-skin="commodore"] .club-body:has(> .home-photo) .hero-mark { margin-top: -3rem; }
-[data-skin="commodore"] .hero-mark .burgee { width: 2.8rem; }
-[data-skin="commodore"] .hero .place { margin: 1.3rem 0 0.7rem; color: var(--muted); font-size: 0.82rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; }
-[data-skin="commodore"] .hero h1 { font-size: clamp(2.1rem, 8.5vw, 3.1rem); line-height: 1.08; }
-[data-skin="commodore"] .hero h1::after { content: ""; display: block; width: 2.8rem; height: 1px; margin: 1.2rem auto 0; background: var(--c-trim); }
-[data-skin="commodore"] .hero .lede { font-family: var(--font-display); color: var(--muted); }
-[data-skin="commodore"] .hero .actions { align-self: stretch; flex-direction: column; flex-wrap: nowrap; gap: 0; margin-top: 1.8rem; }
-[data-skin="commodore"] .hero .actions .btn.go { margin-bottom: 0.7rem; }
-[data-skin="commodore"] .hero .actions .btn.quiet { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.4rem; padding: 0.5rem 0.3rem; border: 0; border-top: 1px solid var(--line); color: var(--c-acc); text-align: left; }
-[data-skin="commodore"] .hero .actions .btn.quiet:last-child { border-bottom: 1px solid var(--line); }
-[data-skin="commodore"] .hero .actions .btn.quiet::after { content: ""; flex: none; width: 0.55rem; height: 0.55rem; margin-right: 0.3rem; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: rotate(45deg); transition: transform 160ms var(--c-ease); }
+[data-skin="commodore"] .club-body:has(> .home-photo) > .hero {
+  --c-top: 0px; display: flex; flex-direction: column; min-height: calc(100svh - 3.4rem - env(safe-area-inset-bottom, 0px) - var(--c-top)); padding-block: 1.4rem 2rem;
+}
+[data-skin="commodore"]:has(> .demo-bar) .club-body > .hero { --c-top: 5.3rem; }
+[data-skin="commodore"] .club-body:has(> .home-photo) > .hero > .wrap { flex: 1; width: 100%; }
+[data-skin="commodore"] .hero-mark { order: 0; flex: none; display: grid; place-items: center; width: 3.4rem; height: 3.4rem; margin-top: 3rem; border-radius: 50%; background: var(--c-paper); box-shadow: 0 0 0 1px var(--c-night), 0 0 0 2px var(--c-trim); }
+[data-skin="commodore"] .club-body:has(> .home-photo) .hero-mark { margin-top: 0; }
+[data-skin="commodore"] .hero-mark .burgee { width: 2.1rem; }
+[data-skin="commodore"] .hero h1 {
+  order: 1; margin-top: 1rem; font-family: var(--font-body); font-size: 1.05rem; font-weight: 500; line-height: 1.4;
+  letter-spacing: 0.34em; text-indent: 0.34em; text-transform: uppercase; text-align: center; text-wrap: balance;
+  text-shadow: 0 1px 12px var(--c-night), 0 0 2px var(--c-night);
+}
+[data-skin="commodore"] .hero h1 .hero-name { display: block; }
+[data-skin="commodore"] .hero h1 :is(.hero-kind, .hero-est) { display: inline; color: var(--c-trim); font-size: 0.75rem; letter-spacing: 0.28em; }
+[data-skin="commodore"] .hero .lede, [data-skin="commodore"] .hero .place, [data-skin="commodore"] .hero .actions, [data-skin="commodore"] .hero-contact { align-self: stretch; text-align: left; }
+[data-skin="commodore"] .hero .lede { order: 2; margin-top: auto; padding-top: 2.6rem; font-family: var(--font-display); font-size: clamp(1.65rem, 6.6vw, 2.3rem); line-height: 1.12; color: var(--ink); text-wrap: balance; }
+[data-skin="commodore"] .hero .place { order: 3; margin: 0.7rem 0 0; color: var(--muted); font-weight: 300; }
+[data-skin="commodore"] .hero .actions { order: 4; flex-direction: column; flex-wrap: nowrap; gap: 0; margin-top: 1.4rem; }
+[data-skin="commodore"] .hero .actions .btn.go { min-height: 3rem; margin-bottom: 0.3rem; background: transparent; border: 1px solid var(--c-paper); color: var(--c-paper); letter-spacing: 0.24em; }
+[data-skin="commodore"] .hero .actions .btn.quiet { display: flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0.4rem; border: 0; color: var(--c-acc); font-size: 0.8rem; letter-spacing: 0.22em; }
 [data-skin="commodore"] .hero .actions .btn.quiet:active { transform: none; background: color-mix(in srgb, var(--c-paper) 7%, transparent); }
-[data-skin="commodore"] .hero-contact { margin-top: 1.2rem; color: var(--muted); }
+[data-skin="commodore"] .hero-contact { order: 5; margin-top: 0.8rem; color: var(--muted); text-align: center; }
+@media (min-width: 52rem) {
+  [data-skin="commodore"] .club-body:has(> .home-photo) > .hero { min-height: calc(100svh - 8.7rem - var(--c-top)); padding-block: 2.4rem 2.6rem; }
+  [data-skin="commodore"]:has(> .demo-bar) .club-body > .hero { --c-top: 2.5rem; }
+  [data-skin="commodore"] .hero .lede { font-size: 2.5rem; }
+}
 @media (max-width: 51.99rem) {
   /* On a phone the photograph leads: the masthead folds down to the sign-in or member link over its corner. */
   [data-skin="commodore"]:has(.club-body > .hero) > header { position: relative; z-index: 3; background: none; border-bottom: 0; }
   [data-skin="commodore"]:has(.club-body > .hero) .masthead { position: absolute; inset: 0 0 auto; justify-content: flex-end; padding: 0.7rem 0.8rem; }
   [data-skin="commodore"]:has(.club-body > .hero) .masthead > a:first-child, [data-skin="commodore"]:has(.club-body > .hero) .masthead .name-block { display: none; }
-  [data-skin="commodore"]:has(.club-body > .hero) .masthead .who a { padding: 0 0.9rem; background: color-mix(in srgb, var(--c-night) 82%, transparent); }
+  [data-skin="commodore"]:has(.club-body > .hero) .masthead .who a { padding: 0 0.5rem; color: var(--c-paper); text-decoration: underline 1px var(--c-trim); text-underline-offset: 0.5em; text-shadow: 0 1px 10px var(--c-night); }
 }
 @media (hover: hover) and (pointer: fine) {
   [data-skin="commodore"] .btn:hover { background: color-mix(in srgb, var(--c-fill) 86%, var(--c-on-fill)); }
   [data-skin="commodore"] .btn.quiet:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
   [data-skin="commodore"] .btn.danger:hover { background: color-mix(in srgb, var(--c-warn) 9%, transparent); }
-  [data-skin="commodore"] .hero .actions .btn.quiet:hover::after { transform: translateX(4px) rotate(45deg); }
+  [data-skin="commodore"] .hero .actions .btn.go:hover { background: color-mix(in srgb, var(--c-paper) 12%, transparent); }
+  [data-skin="commodore"] .hero .actions .btn.quiet:hover { background: none; color: var(--c-paper); }
   [data-skin="commodore"] .rows a.event { transition: background-color 160ms ease; }
   [data-skin="commodore"] .rows a.event:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
   [data-skin="commodore"] .tabs a:hover, [data-skin="commodore"] .masthead .who a:hover { color: var(--c-paper); }
 }
 @media (prefers-reduced-motion: reduce) {
-  [data-skin="commodore"] .btn, [data-skin="commodore"] .rows a.event, [data-skin="commodore"] .hero .actions .btn.quiet::after { transition: none; }
+  [data-skin="commodore"] .btn, [data-skin="commodore"] .rows a.event { transition: none; }
   [data-skin="commodore"] .btn:active { transform: none; }
-  [data-skin="commodore"] .hero .actions .btn.quiet:hover::after { transform: rotate(45deg); }
 }

@@ -17,7 +17,7 @@ const BEFORE: Record<string, Theme> = {
     fonts: { display: "'Young Serif', Georgia, serif", body: atkinson }, radius: "8px", ...mrbyc, hoist: true },
   log: { skin: "log", colors: { bg: "#FBF8EF", surface: "#FFFDF7", ink: "#1F2A44", muted: "#59617A", line: "#BFD0E0", brand: BLUE, onBrand: "#FFFFFF", accent: "#B3261E", onAccent: "#FFFFFF", wash: "#FBE98A", wash2: "#EEF3F8" },
     fonts: { display: "'Zilla Slab', Georgia, serif", body: atkinson, mono: "'Courier Prime', 'Courier New', monospace" }, radius: "0px", ...mrbyc },
-  commodore: { skin: "commodore", colors: { bg: "#F6F2E8", surface: "#FFFDF8", ink: "#0B1530", muted: "#4E5874", line: "#CFC8B6", brand: "#0B1530", onBrand: "#F6F2E8", accent: "#7C6220", onAccent: "#F6F2E8", wash: "#EFE9D9", wash2: "#EFE9D9", trim: "#D9B95B", warn: "#A8402B" },
+  commodore: { skin: "commodore", colors: { bg: "#F6F2E8", surface: "#FFFDF8", ink: "#0B1530", muted: "#4E5874", line: "#CFC8B6", brand: "#0B1530", onBrand: "#F6F2E8", accent: "#7C6220", onAccent: "#F6F2E8", wash: "#EFE9D9", wash2: "#EFE9D9", trim: "#C8A96A", warn: "#A8402B" },
     fonts: { display: "'Marcellus', 'Optima', 'Palatino Linotype', Georgia, serif", body: "'Jost Variable', system-ui, sans-serif" }, radius: "0px", ...mrbyc },
 };
 const HARBOR_BEFORE: Theme = { skin: "signal", colors: { bg: "#FFFFFF", surface: "#FFFFFF", ink: "#000000", muted: "#3D3D3D", line: "#000000", brand: "#0057B8", onBrand: "#FFFFFF", accent: "#E4002B", onAccent: "#FFFFFF", wash: "#FFD100", wash2: "#F1F1F1" },
@@ -61,5 +61,15 @@ describe("templates", () => {
     const live = { ...club, settings: { place: "x" } };
     expect(looksFor(live)).toEqual([]);
     expect(effectiveTheme(live, "log")).toBe(BEFORE.chart);
+  });
+});
+
+describe("nameParts", () => {
+  it("splits the name before the kind of club, or not at all", async () => {
+    const { nameParts } = await import("../lib/core/theme");
+    expect(nameParts("Mianus River Boat & Yacht Club")).toEqual({ lead: "Mianus River", kind: "Boat & Yacht Club" });
+    expect(nameParts("Harbor Point Sailing Club")).toEqual({ lead: "Harbor Point", kind: "Sailing Club" });
+    expect(nameParts("Yacht Club of Somewhere")).toEqual({ lead: "Yacht Club of Somewhere", kind: "" });
+    expect(nameParts("The Dinghy Society")).toEqual({ lead: "The Dinghy Society", kind: "" });
   });
 });

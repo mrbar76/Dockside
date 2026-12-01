@@ -138,7 +138,7 @@ async function main() {
       slug: "harbor-point", name: "Harbor Point Sailing Club", shortName: "HPSC",
       tagline: "Small boats, short races, long lunches.",
       about: "Harbor Point is a made-up club. It exists to show a second look on the same core.",
-      theme: harborLook, settings: { place: "Harbor Point, Long Island Sound", noaaStation: "8516945", contactEmail: "hello@example.com", demo: true },
+      theme: harborLook, settings: { place: "Harbor Point, Long Island Sound", founded: 1952, noaaStation: "8516945", contactEmail: "hello@example.com", demo: true },
     },
     [
       { first: "Rhea", last: "Lindqvist", role: "officer", title: "Commodore", boat: "Kestrel", type: "sail", exp: "seasoned" },
