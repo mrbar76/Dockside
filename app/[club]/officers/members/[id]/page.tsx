@@ -8,6 +8,7 @@ import { groupMembers, members } from "@/lib/db/schema";
 import { requireOfficer } from "@/lib/core/viewer";
 import { Flash } from "@/components/Flash";
 import { saveMember } from "../../../officer-actions";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata = { title: "Member" };
 
@@ -67,7 +68,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
         {m && (
           <label className="check"><input type="checkbox" name="active" defaultChecked={m.active} /><span>Active member. Untick when someone leaves the club. Their history stays, they stop getting messages.</span></label>
         )}
-        <button className="btn go">{isNew ? "Add to roster" : "Save"}</button>
+        <SubmitButton className="btn go">{isNew ? "Add to roster" : "Save"}</SubmitButton>
       </form>
     </div>
   );

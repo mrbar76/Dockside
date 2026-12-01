@@ -7,6 +7,7 @@ import { groupMembers, members } from "@/lib/db/schema";
 import { requireOfficer } from "@/lib/core/viewer";
 import { Flash } from "@/components/Flash";
 import { deleteGroup, removeFromGroup, saveGroup } from "../../officer-actions";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata = { title: "Groups" };
 
@@ -35,7 +36,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
                 {people.map(({ m }) => (
                   <li key={m.id} className="inline" style={{ justifyContent: "space-between" }}>
                     <Link href={`/${slug}/officers/members/${m.id}`}>{fullName(m)}</Link>
-                    <form action={removeFromGroup.bind(null, slug, g.id, m.id)}><button className="btn sm quiet" aria-label={`Remove ${fullName(m)} from ${g.name}`}>Remove</button></form>
+                    <form action={removeFromGroup.bind(null, slug, g.id, m.id)}><SubmitButton className="btn sm quiet" aria-label={`Remove ${fullName(m)} from ${g.name}`} busy="Removing…">Remove</SubmitButton></form>
                   </li>
                 ))}
               </ul>
@@ -44,8 +45,8 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
               <summary>Rename or remove {g.name}</summary>
               <form className="inline" action={saveGroup.bind(null, slug, g.id)}>
                 <label className="field" style={{ flex: 1, minWidth: "12rem" }}><span>Name</span><input name="name" required maxLength={60} defaultValue={g.name} /></label>
-                <button className="btn">Rename</button>
-                <button className="btn quiet" formAction={deleteGroup.bind(null, slug, g.id)} formNoValidate>Remove group</button>
+                <SubmitButton className="btn">Rename</SubmitButton>
+                <SubmitButton className="btn quiet" formAction={deleteGroup.bind(null, slug, g.id)} formNoValidate busy="Removing…">Remove group</SubmitButton>
               </form>
             </details>
           </section>
@@ -53,7 +54,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
       })}
       <form className="form inline" action={saveGroup.bind(null, slug, "new")}>
         <label className="field" style={{ flex: 1, minWidth: "12rem" }}><span>New group</span><input name="name" required maxLength={60} placeholder="Race committee" /></label>
-        <button className="btn go">Add group</button>
+        <SubmitButton className="btn go">Add group</SubmitButton>
       </form>
       <p className="muted small">To put someone in a group, open them from the <Link href={`/${slug}/officers/roster`}>roster</Link>.</p>
     </div>

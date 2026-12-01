@@ -6,6 +6,7 @@ import { getViewer } from "@/lib/core/viewer";
 import { NoticeList, UrgentNotices } from "@/components/Lists";
 import { Flash } from "@/components/Flash";
 import { deleteNotice, updateNotice } from "../officer-actions";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata = { title: "News" };
 
@@ -42,8 +43,8 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
                 </label>
                 <label className="check"><input type="checkbox" name="urgent" defaultChecked={n.urgent} /><span>Show as urgent</span></label>
                 <div className="inline">
-                  <button className="btn go">Save notice</button>
-                  <button className="btn quiet" formAction={deleteNotice.bind(null, slug, n.id)} formNoValidate>Remove notice</button>
+                  <SubmitButton className="btn go">Save notice</SubmitButton>
+                  <SubmitButton className="btn quiet" formAction={deleteNotice.bind(null, slug, n.id)} formNoValidate busy="Removing…">Remove notice</SubmitButton>
                 </div>
               </form>
             </details>

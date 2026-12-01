@@ -2,14 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { listClubs } from "@/lib/core/clubs";
-import { clubPage } from "@/lib/core/data";
 import { effectiveTheme } from "@/lib/core/looks";
-import { withClub } from "@/lib/db";
 import { Burgee } from "@/components/Burgee";
-import "@fontsource-variable/bodoni-moda/wght.css";
-import "@fontsource-variable/bodoni-moda/wght-italic.css";
+import "@fontsource/marcellus/400.css";
 import "@fontsource-variable/jost/wght.css";
 import "./dockside.css";
+import harbor from "./dockside-harbor.jpg";
 
 export const dynamic = "force-dynamic";
 
@@ -20,12 +18,13 @@ const Brand = () => (
   </div>
 );
 
-// Dockside's own frame: a photograph when a club has one, the mark, the page.
-function Frame({ photo, children }: { photo?: string | null; children: ReactNode }) {
+// Dockside's own frame: its harbor photograph, the mark, the page. The picture
+// belongs to no club (it was generated for Dockside).
+function Frame({ children }: { children: ReactNode }) {
   return (
     <main className="ds">
-      <div className={photo ? "ds-hero" : "ds-hero bare"}>
-        {photo && <Image src={photo} alt="" fill sizes="(min-width: 896px) 150vw, 220vw" priority />}
+      <div className="ds-hero">
+        <Image src={harbor} alt="" fill sizes="(min-width: 896px) 90vw, 130vw" placeholder="blur" priority />
         <Brand />
       </div>
       <div className="ds-side">
@@ -48,13 +47,8 @@ export default async function Home() {
       </Frame>
     );
   const clubs = await listClubs();
-  // The front door borrows the home photograph of the first club that has one.
-  const photos = await Promise.all(clubs.map((c) => withClub(c.id, async (tx) => {
-    const home = await clubPage(tx, c, "home");
-    return "photoId" in home && home.photoId ? `/${c.slug}/files/${home.photoId}` : null;
-  })));
   return (
-    <Frame photo={photos.find(Boolean)}>
+    <Frame>
       <h1>Find your club</h1>
       <div className="ds-orn" />
       {clubs.length === 0 && <p className="ds-say">No clubs here yet.</p>}

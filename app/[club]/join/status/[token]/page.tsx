@@ -7,6 +7,7 @@ import { STEPS, fmtMoney, membershipRules, stageOf } from "@/lib/core/applicatio
 import { fmtDay } from "@/lib/core/time";
 import { Flash } from "@/components/Flash";
 import { withdrawApplication } from "../../../apply-actions";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata = { title: "Your application", robots: { index: false } };
 
@@ -48,7 +49,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
           <summary>Withdraw my application</summary>
           <form action={withdrawApplication.bind(null, slug, token)}>
             <p className="small">This deletes your proofs of residency. You can apply again later.</p>
-            <button className="btn quiet">Withdraw</button>
+            <SubmitButton className="btn quiet">Withdraw</SubmitButton>
           </form>
         </details>
       )}

@@ -2,7 +2,7 @@
    and the not-found page. Midnight and brass. Club pages never use this. */
 .ds {
   --ds-night: #0A121C; --ds-ivory: #F2EEE4; --ds-brass: #D8BC7A; --ds-mist: #B9C1CB; --ds-rule: #2B3644;
-  --ds-display: "Bodoni Moda Variable", "Bodoni MT", Didot, Georgia, serif;
+  --ds-display: "Marcellus", "Optima", "Palatino Linotype", Georgia, serif;
   --ds-text: "Jost Variable", system-ui, sans-serif;
   --ds-ease: cubic-bezier(0.23, 1, 0.32, 1);
   min-height: 100dvh; padding: 0; display: flex; flex-direction: column;
@@ -11,7 +11,7 @@
 .ds :focus-visible { outline: 2px solid var(--ds-brass); outline-offset: 4px; }
 
 .ds-hero { position: relative; flex: none; height: min(50dvh, 27rem); }
-.ds-hero img { object-fit: cover; }
+.ds-hero img { object-fit: cover; object-position: 64% 45%; }
 .ds-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0A121C99 0%, #0A121C22 38%, var(--ds-night) 100%); }
 .ds-hero.bare { height: 9.5rem; }
 .ds-hero.bare::after { display: none; }
@@ -23,14 +23,14 @@
 .ds-mono {
   width: 2.5rem; height: 2.5rem; margin: 0 auto 0.6rem; display: grid; place-items: center;
   border: 1px solid var(--ds-brass); border-radius: 50%;
-  font-family: var(--ds-display); font-style: italic; font-size: 1.35rem; letter-spacing: 0; text-indent: 0; text-transform: none;
+  font-family: var(--ds-display); font-size: 1.3rem; letter-spacing: 0; text-indent: 0; text-transform: none;
 }
 
 .ds-body { position: relative; z-index: 1; width: 100%; max-width: 31rem; margin: -4.2rem auto 0; padding: 0 1.4rem 3rem; }
 .ds-hero.bare + .ds-side .ds-body { margin-top: 0; }
 .ds h1 { font-family: var(--ds-display); font-weight: 400; font-size: clamp(2.2rem, 9vw, 3rem); line-height: 1.05; text-align: center; text-wrap: balance; }
 .ds-orn { width: 2.8rem; height: 1px; background: var(--ds-brass); margin: 1.2rem auto 0.6rem; }
-.ds-say { text-align: center; font-family: var(--ds-display); font-style: italic; color: var(--ds-mist); margin-top: 1rem; }
+.ds-say { text-align: center; font-weight: 300; color: var(--ds-mist); margin-top: 1rem; }
 
 .ds-row {
   display: flex; align-items: center; gap: 1rem; min-height: 5.2rem; padding: 1rem 0.2rem;

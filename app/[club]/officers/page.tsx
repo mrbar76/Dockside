@@ -7,6 +7,7 @@ import { fmtWhen } from "@/lib/core/time";
 import { requireOfficer } from "@/lib/core/viewer";
 import { Flash } from "@/components/Flash";
 import { postEvent, postNotice, sendWeeklyNow } from "../actions";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata = { title: "Officers" };
 const said = { sent: "Sent", logged: "Logged (demo)", failed: "Failed", skipped: "Not sent" } as const;
@@ -40,7 +41,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
           </select>
         </label>
         <label className="check"><input type="checkbox" name="urgent" /><span><b>Urgent: send it now.</b> Leave unticked and it waits for the weekly message.</span></label>
-        <button className="btn go">Post notice</button>
+        <SubmitButton className="btn go" busy="Sending…">Post notice</SubmitButton>
       </form>
       <form className="form stack" action={postEvent.bind(null, slug)}>
         <h2>Add an event</h2>
@@ -56,11 +57,11 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
           <label className="field" style={{ width: "10rem" }}><span>Places</span><input name="capacity" type="number" min={1} inputMode="numeric" placeholder="No limit" /></label>
         </div>
         <TicketFields />
-        <button className="btn go">Add event</button>
+        <SubmitButton className="btn go">Add event</SubmitButton>
       </form>
       <section className="section">
         <h2>What went out</h2>
-        <form action={sendWeeklyNow.bind(null, slug)} style={{ marginBottom: "1rem" }}><button className="btn quiet sm">Send the weekly message now</button></form>
+        <form action={sendWeeklyNow.bind(null, slug)} style={{ marginBottom: "1rem" }}><SubmitButton className="btn quiet sm" busy="Sending…">Send the weekly message now</SubmitButton></form>
         {log.length === 0 ? <p className="muted">Nothing has been sent yet.</p> : (
           <div className="scroll" tabIndex={0} role="region" aria-label="Messages sent, scrolls sideways">
             <table className="people">

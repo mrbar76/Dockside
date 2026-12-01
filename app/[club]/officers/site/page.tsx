@@ -6,6 +6,7 @@ import { TABLES } from "@/lib/core/export";
 import { requireOfficer } from "@/lib/core/viewer";
 import { Flash } from "@/components/Flash";
 import { savePage } from "../../officer-actions";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata = { title: "Club pages" };
 const KEYS = [
@@ -45,7 +46,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
                   {"photoId" in p && p.photoId && <label className="check"><input type="checkbox" name="removePhoto" /><span>Take the photo down</span></label>}
                 </>
               )}
-              <button className="btn go">Save {p.title}</button>
+              <SubmitButton className="btn go">Save {p.title}</SubmitButton>
             </form>
           </details>
         );

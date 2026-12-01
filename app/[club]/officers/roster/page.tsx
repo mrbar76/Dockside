@@ -5,6 +5,7 @@ import { allMembers, fullName } from "@/lib/core/data";
 import { requireOfficer } from "@/lib/core/viewer";
 import { Flash } from "@/components/Flash";
 import { importRosterAction } from "../../actions";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata = { title: "Roster" };
 const how = { email: "Email", text: "Text", push: "Phone alerts", none: "Nothing sent" } as const;
@@ -27,16 +28,16 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
         <Link className="btn quiet" href={`/${slug}/officers/groups`}>Groups</Link>
         <a className="btn quiet" href={`/${slug}/officers/export/members.csv`}>Download the roster</a>
       </p>
-      <div className="scroll" tabIndex={0} role="region" aria-label="Roster table, scrolls sideways">
-        <table className="people">
+      <div className="scroll" tabIndex={0} role="region" aria-label="Roster table">
+        <table className="people stacked">
           <thead><tr><th>Name</th><th>Email</th><th>Boat</th><th>Hears by</th></tr></thead>
           <tbody>
             {people.map((m) => (
               <tr key={m.id}>
                 <td><Link href={`/${slug}/officers/members/${m.id}`}><b>{fullName(m)}</b></Link>{m.role === "officer" && <div className="small muted">{m.title ?? "Officer"}</div>}</td>
                 <td className="small">{m.email}</td>
-                <td>{m.boatName ?? ""}</td>
-                <td>{how[m.channel]}</td>
+                <td data-label="Boat">{m.boatName ?? ""}</td>
+                <td data-label="Hears by">{how[m.channel]}</td>
               </tr>
             ))}
           </tbody>
@@ -52,7 +53,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
         <h2>Add members from a spreadsheet</h2>
         <p>Save the sheet as CSV and paste it here. The first row names the columns: first, last, email, phone, boat, boat type. Members already listed are updated, not doubled.</p>
         <label className="field"><span>Pasted rows</span><textarea name="csv" required style={{ minHeight: "10rem", fontSize: "0.9rem" }} placeholder={"first,last,email,phone,boat,boat type\nSam,Rivera,sam@example.com,203-555-0100,Osprey,sail"} /></label>
-        <button className="btn">Add to roster</button>
+        <SubmitButton className="btn">Add to roster</SubmitButton>
       </form>
     </div>
   );

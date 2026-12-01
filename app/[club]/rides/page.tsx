@@ -7,6 +7,7 @@ import { getViewer } from "@/lib/core/viewer";
 import { Flash } from "@/components/Flash";
 import { experienceWanted } from "@/components/Lists";
 import { decide, offerSeat, raiseHand, withdrawHand, withdrawOffer } from "../actions";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata = { title: "Crew and rides" };
 const level = { new: "new to boats", some: "some time on the water", seasoned: "seasoned" } as const;
@@ -61,21 +62,21 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
                         <span>{fullName(r.member)}, {level[r.member.experience]}{r.req.note ? `. "${r.req.note}"` : ""}</span>
                         {r.req.status === "pending" ? (
                           <form className="inline">
-                            <button className="btn sm go" formAction={decide.bind(null, slug, r.req.id, true)}>Accept</button>
-                            <button className="btn sm quiet" formAction={decide.bind(null, slug, r.req.id, false)}>Decline</button>
+                            <SubmitButton className="btn sm go" formAction={decide.bind(null, slug, r.req.id, true)}>Accept</SubmitButton>
+                            <SubmitButton className="btn sm quiet" formAction={decide.bind(null, slug, r.req.id, false)}>Decline</SubmitButton>
                           </form>
                         ) : <span className="tag">Accepted</span>}
                       </li>
                     ))}
                   </ul>
-                  <form action={withdrawOffer.bind(null, slug, offer.id)}><button className="linkish small">Withdraw this offer</button></form>
+                  <form action={withdrawOffer.bind(null, slug, offer.id)}><SubmitButton className="linkish small">Withdraw this offer</SubmitButton></form>
                 </div>
               ) : myReq ? (
                 <div className="inline">
                   <span className="tag">{myReq.req.status === "accepted" ? "You are aboard" : myReq.req.status === "declined" ? "Not this time" : "Your hand is up"}</span>
                   {myReq.req.status !== "declined" && (
                     <form action={withdrawHand.bind(null, slug, offer.id)}>
-                      <button className="btn sm quiet">{myReq.req.status === "accepted" ? "I can't make it" : "Take back my hand"}</button>
+                      <SubmitButton className="btn sm quiet">{myReq.req.status === "accepted" ? "I can't make it" : "Take back my hand"}</SubmitButton>
                     </form>
                   )}
                 </div>
@@ -85,7 +86,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
                     <span>A word to the owner</span>
                     <input name="note" maxLength={200} placeholder="Optional" />
                   </label>
-                  <button className="btn go">Raise my hand</button>
+                  <SubmitButton className="btn go">Raise my hand</SubmitButton>
                 </form>
               ) : null}
             </li>
@@ -114,7 +115,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
             </select>
           </label>
           <label className="field"><span>Anything they should know</span><textarea name="notes" maxLength={400} /></label>
-          <button className="btn">Post the seat</button>
+          <SubmitButton className="btn">Post the seat</SubmitButton>
         </form>
       </section>
     </div>
