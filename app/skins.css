@@ -11,7 +11,7 @@
 }
 .club:is([data-skin="harbour"], [data-skin="evening"]):has(> .club-body > .home-photo) > * { grid-column: 1; }
 .club:is([data-skin="harbour"], [data-skin="evening"]):has(> .club-body > .home-photo) > .demo-bar { grid-row: 1; }
-.club:is([data-skin="harbour"], [data-skin="evening"]):has(> .club-body > .home-photo) > header { grid-row: 2; position: relative; z-index: 2; color: #fff; background: transparent; }
+.club:is([data-skin="harbour"], [data-skin="evening"]):has(> .club-body > .home-photo) > header { grid-row: 2; position: relative; z-index: 2; color: #fff; background: linear-gradient(rgba(6, 10, 18, 0.62), rgba(6, 10, 18, 0.34) 70%, rgba(6, 10, 18, 0)); text-shadow: 0 1px 10px rgba(6, 10, 18, 0.55); }
 .club:is([data-skin="harbour"], [data-skin="evening"]):has(> .club-body > .home-photo) > main { grid-row: 2 / 4; }
 .club:is([data-skin="harbour"], [data-skin="evening"]):has(> .club-body > .home-photo) > footer { grid-row: 4; }
 .club:is([data-skin="harbour"], [data-skin="evening"]):has(> .club-body > .home-photo) > header .pos { color: rgba(255, 255, 255, 0.86); }
