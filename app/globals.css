@@ -1,7 +1,7 @@
 /* Shared structure. Every color, face and corner comes from a club's theme
    tokens (lib/core/theme.ts). Skin-specific treatments live in skins.css. */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-bottom: 5rem; }
 body { margin: 0; font-size: 18px; line-height: 1.55; background: #fff; color: #111; font-family: system-ui, sans-serif; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
@@ -51,6 +51,7 @@ main { flex: 1; padding-block: 1.75rem 6.5rem; }
   .tabs { position: static; border-top: 0; background: none; padding: 0 1.25rem 0.6rem; gap: 1.6rem; }
   .tabs a { flex: none; font-size: 1rem; padding: 0.2rem 0 0.35rem; border-top: 0; border-bottom: 3px solid transparent; margin: 0; }
   .tabs a[aria-current="page"] { border-bottom-color: var(--accent); }
+  html { scroll-padding-bottom: 0; }
   main { padding-bottom: 3rem; }
 }
 .foot { padding: 1.5rem 1.25rem 6rem; font-size: 0.89rem; color: var(--muted); border-top: 1px solid var(--line); }
