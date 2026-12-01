@@ -13,6 +13,7 @@ export type Theme = {
     brand: string; onBrand: string; accent: string; onAccent: string; wash: string; wash2: string;
     trim?: string; // the bright metal drawn on the brand ground (lines, markers, the burgee ring)
     warn?: string; // warnings and errors, for a look that keeps its accent for other things
+    highlight?: string; onHighlight?: string; // the burgee's brightest color, used as a flat fill (the Burgee template)
   };
   fonts: { display: string; body: string; mono?: string };
   radius: string;
@@ -46,5 +47,6 @@ export function themeVars(t: Theme): CSSProperties {
     "--accent": t.colors.accent, "--on-accent": t.colors.onAccent, "--wash": t.colors.wash, "--wash2": t.colors.wash2,
     ...(t.colors.trim ? { "--trim": t.colors.trim } : {}), ...(t.colors.warn ? { "--warn": t.colors.warn } : {}),
     "--font-display": t.fonts.display, "--font-body": t.fonts.body, "--font-mono": t.fonts.mono ?? "ui-monospace, monospace", "--radius": t.radius,
+    ...(t.colors.highlight ? { "--highlight": t.colors.highlight, "--on-highlight": t.colors.onHighlight ?? t.colors.ink } : {}),
   } as CSSProperties;
 }

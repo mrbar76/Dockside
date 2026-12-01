@@ -167,6 +167,8 @@ fieldset.field > legend { font-weight: 700; margin-bottom: 0.4rem; padding: 0; }
 .foot nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .demo-bar .looks a { display: inline-flex; align-items: center; min-height: 1.75rem; }
+.demo-bar .looks { flex-wrap: wrap; justify-content: center; }
+.demo-bar .use-look { min-height: 1.75rem; padding: 0.1rem 0.7rem; border: 1px solid currentColor; border-radius: 3px; background: var(--bg); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
 .steps { list-style: none; padding: 0; display: grid; gap: 0.4rem; counter-reset: s; }
 .steps li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0.8rem; border: 1px solid var(--line); border-radius: var(--radius, 0); }
 .steps li.done { background: var(--wash); }

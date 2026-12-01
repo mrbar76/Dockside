@@ -4,8 +4,7 @@ import { readFileSync } from "node:fs";
 import { sql } from "drizzle-orm";
 import { db, pool } from "./index";
 import * as s from "./schema";
-import type { Theme } from "../core/theme";
-import { LOOKS } from "../core/looks";
+import { templateFor } from "../core/templates";
 import { addMrbycYear } from "./demo-year";
 
 // A one-page stand-in so every demo document opens. The club uploads the real one.
@@ -17,16 +16,10 @@ async function sampleDoc(clubId: string, slug: string, d: { title: string; categ
 }
 
 
-const signal: Theme = {
-  skin: "signal",
-  colors: {
-    bg: "#FFFFFF", surface: "#FFFFFF", ink: "#000000", muted: "#3D3D3D", line: "#000000",
-    brand: "#0057B8", onBrand: "#FFFFFF", accent: "#E4002B", onAccent: "#FFFFFF", wash: "#FFD100", wash2: "#F1F1F1",
-  },
-  fonts: { display: "'Archivo Variable', system-ui, sans-serif", body: "'Archivo Variable', system-ui, sans-serif" },
-  radius: "0px",
-  burgee: ["#FFD100", "#0057B8", "#E4002B"],
-};
+// Each demo club keeps its mark (burgee colors, and MRBYC's own swoosh) and a
+// template. The theme is built from those, the same way a new club's would be.
+const mrbycLook = templateFor("chart")!.build({ burgee: ["#F8D50D", "#253D95", "#253D95"], burgeeStyle: "swoosh" });
+const harborLook = templateFor("signal")!.build({ burgee: ["#FFD100", "#0057B8", "#E4002B"] });
 
 const at = (days: number, hour: number, minute = 0) => {
   const d = new Date();
@@ -70,7 +63,7 @@ async function main() {
       slug: "mrbyc", name: "Mianus River Boat & Yacht Club", shortName: "MRBYC",
       tagline: "A working boat club on the Mianus River in Cos Cob.",
       about: "Members run this club themselves. They keep the docks, haul the boats and cook the chili. This page is a demonstration with made-up people and events.",
-      theme: LOOKS.mrbyc[0].theme, settings: {
+      theme: mrbycLook, settings: {
         fees: { initiation: 300, dues: 165, payTo: "MRBYC", mailTo: "MRBYC, Attn: Membership, 98 Strickland Road, Cos Cob, CT 06807", treasurer: "the Treasurer" },
         duesRule: { dueMonthDay: "03-01", lateFeePct: 20, lapseMonthDay: "04-01" },
         committees: ["House Committee", "Membership", "Ways & Means", "Pump Out & Marine Facilities", "Social & Entertainment", "Children's Events", "Annual Bluefish Tournament", "Tidewatcher e-newsletter"],
@@ -145,7 +138,7 @@ async function main() {
       slug: "harbor-point", name: "Harbor Point Sailing Club", shortName: "HPSC",
       tagline: "Small boats, short races, long lunches.",
       about: "Harbor Point is a made-up club. It exists to show a second look on the same core.",
-      theme: signal, settings: { place: "Harbor Point, Long Island Sound", noaaStation: "8516945", contactEmail: "hello@example.com", demo: true },
+      theme: harborLook, settings: { place: "Harbor Point, Long Island Sound", noaaStation: "8516945", contactEmail: "hello@example.com", demo: true },
     },
     [
       { first: "Rhea", last: "Lindqvist", role: "officer", title: "Commodore", boat: "Kestrel", type: "sail", exp: "seasoned" },

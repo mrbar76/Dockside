@@ -9,6 +9,7 @@ import { FlagHoist } from "@/components/FlagHoist";
 import { effectiveTheme, lookCookie, looksFor } from "@/lib/core/looks";
 import { getStationPosition } from "@/lib/core/tides";
 import { Tabs } from "@/components/Tabs";
+import { keepLook } from "./officer-actions";
 
 export async function generateMetadata({ params }: LayoutProps<"/[club]">): Promise<Metadata> {
   const club = await getClub((await params).club);
@@ -37,7 +38,8 @@ export default async function ClubLayout({ children, params }: LayoutProps<"/[cl
   const looks = looksFor(club);
   const picked = (await cookies()).get(lookCookie(club.slug))?.value;
   const theme = effectiveTheme(club, picked);
-  const current = (looks.find((l) => l.label.toLowerCase() === picked) ?? looks[0])?.label;
+  const current = theme.skin;
+  const keep = viewer?.isOfficer && current !== club.theme.skin ? keepLook.bind(null, club.slug, current) : null;
   const position = await getStationPosition(club.settings.noaaStation);
   const tabs = [
     { href: `${base}/this-week`, label: "This week" },
@@ -58,8 +60,9 @@ export default async function ClubLayout({ children, params }: LayoutProps<"/[cl
             <nav className="looks" aria-label="Try a look">
               <span>Try a look:</span>
               {looks.map((l) => (
-                <a key={l.label} href={`${base}/look/${l.label.toLowerCase()}`} aria-current={l.label === current ? "true" : undefined}>{l.label}</a>
+                <a key={l.skin} href={`${base}/look/${l.skin}`} aria-current={l.skin === current ? "true" : undefined}>{l.label}</a>
               ))}
+              {keep && <form action={keep}><button type="submit" className="use-look">Use this look</button></form>}
             </nav>
           )}
         </aside>
