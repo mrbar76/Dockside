@@ -4,13 +4,15 @@
 //   3. custom  - a separate front end reading /api/v1 (same core underneath)
 import type { CSSProperties } from "react";
 
-export type Skin = "chart" | "signal" | "burgee" | "log";
+export type Skin = "chart" | "signal" | "burgee" | "log" | "commodore";
 
 export type Theme = {
   skin: Skin;
   colors: {
     bg: string; surface: string; ink: string; muted: string; line: string;
     brand: string; onBrand: string; accent: string; onAccent: string; wash: string; wash2: string;
+    trim?: string; // the bright metal drawn on the brand ground (lines, markers, the burgee ring)
+    warn?: string; // warnings and errors, for a look that keeps its accent for other things
   };
   fonts: { display: string; body: string; mono?: string };
   radius: string;
@@ -42,6 +44,7 @@ export function themeVars(t: Theme): CSSProperties {
     "--bg": t.colors.bg, "--surface": t.colors.surface, "--ink": t.colors.ink, "--muted": t.colors.muted,
     "--line": t.colors.line, "--brand": t.colors.brand, "--on-brand": t.colors.onBrand,
     "--accent": t.colors.accent, "--on-accent": t.colors.onAccent, "--wash": t.colors.wash, "--wash2": t.colors.wash2,
+    ...(t.colors.trim ? { "--trim": t.colors.trim } : {}), ...(t.colors.warn ? { "--warn": t.colors.warn } : {}),
     "--font-display": t.fonts.display, "--font-body": t.fonts.body, "--font-mono": t.fonts.mono ?? "ui-monospace, monospace", "--radius": t.radius,
   } as CSSProperties;
 }

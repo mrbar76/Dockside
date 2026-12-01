@@ -58,6 +58,22 @@ export const LOOKS: Record<string, { label: string; blurb: string; theme: Theme 
         burgeeStyle: "swoosh",
       },
     },
+    {
+      label: "Commodore",
+      blurb: "Night outside, ivory inside: the burgee blue taken deep with brass for the public face, ivory paper once a member is in.",
+      theme: {
+        skin: "commodore",
+        colors: {
+          bg: "#F6F2E8", surface: "#FFFDF8", ink: "#0B1530", muted: "#4E5874", line: "#CFC8B6",
+          brand: "#0B1530", onBrand: "#F6F2E8", accent: "#7C6220", onAccent: "#F6F2E8", wash: "#EFE9D9", wash2: "#EFE9D9",
+          trim: "#D9B95B", warn: "#A8402B",
+        },
+        fonts: { display: "'Bodoni Moda Variable', 'Bodoni MT', Didot, Georgia, serif", body: "'Jost Variable', system-ui, sans-serif" },
+        radius: "0px",
+        burgee: [YELLOW, BLUE, BLUE],
+        burgeeStyle: "swoosh",
+      },
+    },
   ],
 };
 
