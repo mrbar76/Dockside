@@ -10,6 +10,7 @@ import { STEPS, fmtMoney, membershipRules, stageOf } from "@/lib/core/applicatio
 import { fmtDay } from "@/lib/core/time";
 import { Flash } from "@/components/Flash";
 import { declineApplication, recordStep, saveApplicationNotes } from "../../../apply-actions";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata = { title: "Application" };
 
@@ -67,7 +68,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
             {r.fees && <label className="check"><input type="checkbox" name="paid" defaultChecked={!!a.paidAt} /><span>Check for {fmtMoney(r.fees.initiation + r.fees.dues)} received{a.paidAt ? ` (${fmtDay(a.paidAt, tz)})` : ""}</span></label>}
             <label className="field"><span>Check number or note</span><input name="paymentNote" defaultValue={a.paymentNote} maxLength={200} /></label>
             <label className="field"><span>Committee notes <i className="muted">officers only</i></span><textarea name="officerNotes" defaultValue={a.officerNotes} maxLength={3000} /></label>
-            <button className="btn">Save</button>
+            <SubmitButton className="btn">Save</SubmitButton>
           </form>
 
           <section className="form stack">
@@ -78,7 +79,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
             {next && (
               <form className="inline" action={recordStep.bind(null, slug, id, next.key)}>
                 <label className="field" style={{ width: "11rem" }}><span>Date</span><input name="on" type="date" defaultValue={today} /></label>
-                <button className="btn go">{next.key === "voteAt" ? "Voted in: make a member" : `${next.label} approved`}</button>
+                <SubmitButton className="btn go">{next.key === "voteAt" ? "Voted in: make a member" : `${next.label} approved`}</SubmitButton>
               </form>
             )}
             {(!a.sponsoredAt || (r.fees && !a.paidAt)) && <p className="small muted">You can record a sign-off before the sponsor or check is in. The applicant sees what is still missing.</p>}
@@ -89,7 +90,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
             <form className="stack" action={declineApplication.bind(null, slug, id)}>
               <label className="field"><span>Note to the applicant <i className="muted">optional</i></span><textarea name="decisionNote" maxLength={1000} /></label>
               <label className="check"><input type="checkbox" name="tell" defaultChecked /><span>Email {a.firstName}</span></label>
-              <button className="btn danger">Decline</button>
+              <SubmitButton className="btn danger">Decline</SubmitButton>
             </form>
           </details>
         </>

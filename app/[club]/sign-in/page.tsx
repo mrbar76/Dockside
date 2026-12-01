@@ -8,6 +8,7 @@ import { demoEnter, requestCode, verifyCode } from "../actions";
 import { withClub } from "@/lib/db";
 import { activeMembers } from "@/lib/core/data";
 import type { Member } from "@/lib/db/schema";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata = { title: "Sign in" };
 
@@ -40,10 +41,10 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
           <div className="stack" style={{ "--gap": "0.6rem" } as React.CSSProperties}>
             {pick.map(({ m, why }) => (
               <form key={m.id} action={demoEnter.bind(null, slug, m.id)}>
-                <button className="btn go" style={{ width: "100%", textAlign: "left" }}>
+                <SubmitButton className="btn go" busy="Signing in…" style={{ width: "100%", textAlign: "left" }}>
                   Enter as {why.split("|")[0]}
                   <span style={{ display: "block", fontWeight: 400, fontSize: "0.9rem" }}>{m.firstName} {m.lastName}. {why.split("|")[1]}</span>
-                </button>
+                </SubmitButton>
               </form>
             ))}
           </div>
@@ -55,7 +56,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
           <p>No password. Enter the email address the club has for you and we send a 6-digit code.</p>
           <input type="hidden" name="next" value={next} />
           <label className="field"><span>Email address</span><input name="email" type="email" required autoComplete="email" inputMode="email" defaultValue={email} /></label>
-          <button className="btn go">Send my code</button>
+          <SubmitButton className="btn go" busy="Sending…">Send my code</SubmitButton>
         </form>
       ) : (
         <>
@@ -67,12 +68,12 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
             <label className="field"><span>6-digit code</span>
               <input name="code" required inputMode="numeric" autoComplete="one-time-code" pattern="[0-9 ]{6,7}" maxLength={7} defaultValue={code} style={{ fontSize: "1.6rem", letterSpacing: "0.25em" }} />
             </label>
-            <button className="btn go">Sign in</button>
+            <SubmitButton className="btn go" busy="Signing in…">Sign in</SubmitButton>
           </form>
           <form action={requestCode.bind(null, slug)}>
             <input type="hidden" name="email" value={email} />
             <input type="hidden" name="next" value={next} />
-            <button className="linkish">Send a new code</button>
+            <SubmitButton className="linkish" busy="Sending…">Send a new code</SubmitButton>
           </form>
         </>
       )}

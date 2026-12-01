@@ -5,6 +5,7 @@ import { allMembers, fullName } from "@/lib/core/data";
 import { requireOfficer } from "@/lib/core/viewer";
 import { Flash } from "@/components/Flash";
 import { importRosterAction } from "../../actions";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata = { title: "Roster" };
 const how = { email: "Email", text: "Text", push: "Phone alerts", none: "Nothing sent" } as const;
@@ -52,7 +53,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
         <h2>Add members from a spreadsheet</h2>
         <p>Save the sheet as CSV and paste it here. The first row names the columns: first, last, email, phone, boat, boat type. Members already listed are updated, not doubled.</p>
         <label className="field"><span>Pasted rows</span><textarea name="csv" required style={{ minHeight: "10rem", fontSize: "0.9rem" }} placeholder={"first,last,email,phone,boat,boat type\nSam,Rivera,sam@example.com,203-555-0100,Osprey,sail"} /></label>
-        <button className="btn">Add to roster</button>
+        <SubmitButton className="btn">Add to roster</SubmitButton>
       </form>
     </div>
   );

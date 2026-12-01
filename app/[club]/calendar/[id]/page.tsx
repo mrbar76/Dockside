@@ -11,6 +11,7 @@ import { fmtCents } from "@/lib/core/money";
 import { recordPayment } from "../../pay-actions";
 import { cancelMySignup, signUpForEvent } from "../../actions";
 import { cancelEvent, restoreEvent, updateEvent } from "../../officer-actions";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export default async function Page({ params, searchParams }: PageProps<"/[club]/calendar/[id]">) {
   const { club: slug, id } = await params;
@@ -90,8 +91,8 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
             </div>
           )}
           <div className="inline">
-            <button className="btn go">{mine ? "Save changes" : "Sign up"}</button>
-            {mine && <button className="btn quiet" formAction={cancelMySignup.bind(null, slug, id)}>Cancel my sign-up</button>}
+            <SubmitButton className="btn go">{mine ? "Save changes" : "Sign up"}</SubmitButton>
+            {mine && <SubmitButton className="btn quiet" formAction={cancelMySignup.bind(null, slug, id)}>Cancel my sign-up</SubmitButton>}
           </div>
         </form>
       )}
@@ -113,16 +114,16 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
                 <label className="field" style={{ width: "10rem" }}><span>Places</span><input name="capacity" type="number" min={1} inputMode="numeric" placeholder="No limit" defaultValue={event.capacity ?? ""} /></label>
               </div>
               <TicketFields prices={event.prices} rsvpBy={event.rsvpBy ? toZonedInput(event.rsvpBy, tz).slice(0, 10) : ""} membersOnly={event.membersOnly} />
-              <button className="btn go">Save changes</button>
+              <SubmitButton className="btn go">Save changes</SubmitButton>
             </form>
             {event.cancelledAt ? (
-              <form action={restoreEvent.bind(null, slug, id)}><button className="btn">Put the event back on</button></form>
+              <form action={restoreEvent.bind(null, slug, id)}><SubmitButton className="btn">Put the event back on</SubmitButton></form>
             ) : (
               <form className="form stack" action={cancelEvent.bind(null, slug, id)}>
                 <h2>Cancel the event</h2>
                 <label className="field"><span>Why, in a line</span><input name="reason" maxLength={200} placeholder="Small craft advisory. See you next week." /></label>
                 <label className="check"><input type="checkbox" name="tell" defaultChecked /><span>Tell the {signups.length} member{signups.length === 1 ? "" : "s"} who signed up</span></label>
-                <button className="btn danger">Cancel the event</button>
+                <SubmitButton className="btn danger">Cancel the event</SubmitButton>
               </form>
             )}
           </div>
@@ -148,7 +149,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
                         <span className="tag warn">Owes {fmtCents(s.signup.amountCents)}</span>
                         <select name="method" aria-label="Paid by" defaultValue="check"><option value="check">Check</option><option value="cash">Cash</option></select>
                         <input name="note" placeholder="Check no." aria-label="Check number" style={{ width: "7rem" }} />
-                        <button className="btn sm quiet">Record payment</button>
+                        <SubmitButton className="btn sm quiet">Record payment</SubmitButton>
                       </form>
                     )
                 )}

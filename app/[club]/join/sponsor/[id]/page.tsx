@@ -7,6 +7,7 @@ import { applications } from "@/lib/db/schema";
 import { getViewer } from "@/lib/core/viewer";
 import { Flash } from "@/components/Flash";
 import { sponsorApplication } from "../../../apply-actions";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata = { title: "Sponsor a new member", robots: { index: false } };
 
@@ -38,7 +39,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
         : (
           <form className="stack" action={sponsorApplication.bind(null, slug, id)}>
             <p>{a.firstName} named you as their sponsor. By signing off you tell the Membership Committee you know them and support their application.</p>
-            <p><button className="btn go">I sponsor {a.firstName}</button></p>
+            <p><SubmitButton className="btn go">I sponsor {a.firstName}</SubmitButton></p>
             <p className="small muted">Not sure? Leave this, and contact the Membership Committee.</p>
           </form>
         )}

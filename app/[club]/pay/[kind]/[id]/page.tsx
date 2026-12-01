@@ -6,6 +6,7 @@ import { getViewer } from "@/lib/core/viewer";
 import { fmtCents } from "@/lib/core/money";
 import { Flash } from "@/components/Flash";
 import { bill, payOnline } from "../../../pay-actions";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata = { title: "Pay", robots: { index: false } };
 
@@ -51,7 +52,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
                 <label className="field" style={{ width: "5rem" }}><span>CVC</span><input value="123" readOnly tabIndex={-1} /></label>
               </div>
             )}
-            <button className="btn go">Pay {fmtCents(b.cents)}</button>
+            <SubmitButton className="btn go" busy="Paying…">Pay {fmtCents(b.cents)}</SubmitButton>
             <p className="small muted">No added card fee. The price is the price.</p>
           </form>
           <details className="officer-panel">
