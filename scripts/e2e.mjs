@@ -338,6 +338,31 @@ await check("a member of one club is not a member of the other", async () => {
   return !(await has("Your code is"));
 });
 
+// Looks at setup: every template on a club's preview, in its own colors. Trying
+// one is this phone only; an officer keeps it with "Use this look".
+const skinOf = () => page.$eval(".club", (el) => el.dataset.skin);
+await page.setViewport(phone);
+await page.deleteCookie(...(await page.cookies()));
+await go("/harbor-point/this-week");
+await check("the preview offers all five templates", async () => (await page.$$eval(".demo-bar .looks a", (as) => as.map((a) => a.textContent).join(","))) === "Chart,Burgee,Log,Signal,Commodore");
+await go("/harbor-point/look/burgee");
+await check("a visitor can try a template, and gets no button to keep it", async () => (await skinOf()) === "burgee" && !(await page.$(".use-look")));
+await shot("harbor-point-tries-burgee-phone");
+await check("signing in as an officer of the club works", () => signIn("harbor-point", "rhea.lindqvist@example.com"));
+await go("/harbor-point/look/chart");
+await check("an officer trying a template gets Use this look", async () => (await skinOf()) === "chart" && !!(await page.$(".use-look")));
+await page.$eval(".use-look", (b) => b.form.requestSubmit());
+await page.waitForFunction(() => !document.querySelector(".use-look"), { timeout: 15000 }).catch(() => {});
+await page.deleteCookie(...(await page.cookies()).filter((c) => c.name.startsWith("look_")));
+await go("/harbor-point/this-week");
+await check("the kept look is now the club's own, for everyone", async () => (await skinOf()) === "chart" && !(await page.$(".use-look")));
+await go("/harbor-point/look/signal");
+await page.$eval(".use-look", (b) => b.form.requestSubmit());
+await page.waitForFunction(() => !document.querySelector(".use-look"), { timeout: 15000 }).catch(() => {});
+await page.deleteCookie(...(await page.cookies()));
+await go("/harbor-point/this-week");
+await check("and it can be put back before go-live", async () => (await skinOf()) === "signal");
+
 await browser.close();
 console.log(failed ? `\n${failed} check(s) failed` : "\nall checks passed");
 process.exit(failed ? 1 : 0);

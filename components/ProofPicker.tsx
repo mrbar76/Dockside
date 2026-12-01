@@ -29,14 +29,18 @@ export function ProofPicker({ count }: { count: number }) {
     <label className="field">
       <span>Proofs of residency ({count})</span>
       <input
-        ref={ref} name="proofs" type="file" multiple accept="image/*,application/pdf"
+        ref={ref} name="proofs" type="file" multiple accept="image/*,application/pdf" required={count > 0}
         onChange={async (e) => {
           const picked = [...(e.currentTarget.files ?? [])].slice(0, 4);
           setBusy(true);
           const out = await Promise.all(picked.map(shrink));
           const dt = new DataTransfer();
           out.forEach((f) => dt.items.add(f));
-          if (ref.current) ref.current.files = dt.files;
+          if (ref.current) {
+            ref.current.files = dt.files;
+            // Fewer than the club asks for is refused here, not after the form is sent.
+            ref.current.setCustomValidity(out.length < count ? `Pick ${count} files together. You picked ${out.length}.` : "");
+          }
           setNames(out.map((f) => `${f.name} (${Math.max(1, Math.round(f.size / 1024))} KB)`));
           setBusy(false);
         }}

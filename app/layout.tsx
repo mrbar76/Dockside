@@ -8,6 +8,8 @@ import "@fontsource/zilla-slab/500.css";
 import "@fontsource/zilla-slab/700.css";
 import "@fontsource/courier-prime/400.css";
 import "@fontsource/courier-prime/700.css";
+import "@fontsource/marcellus/400.css";
+import "@fontsource-variable/jost/wght.css";
 import "./globals.css";
 import "./skins.css";
 
@@ -15,7 +17,7 @@ export const metadata: Metadata = { title: "Dockside", description: "One shared 
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );

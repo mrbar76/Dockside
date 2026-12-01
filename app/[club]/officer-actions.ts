@@ -5,9 +5,10 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { and, eq, inArray } from "drizzle-orm";
-import { withClub } from "@/lib/db";
+import { db, withClub } from "@/lib/db";
+import { cookies } from "next/headers";
 import {
-  auditLog, clubPages, documents, eventSignups, events, files, groupMembers, groups, members, notices,
+  auditLog, clubPages, clubs, documents, eventSignups, events, files, groupMembers, groups, members, notices,
 } from "@/lib/db/schema";
 import { requireClub } from "@/lib/core/clubs";
 import { getViewer, origin } from "@/lib/core/viewer";
@@ -15,6 +16,8 @@ import { newToken, officerCount } from "@/lib/core/data";
 import { deliverTo } from "@/lib/core/deliver";
 import { fmtWhen, zonedToUtc } from "@/lib/core/time";
 import { tiersFrom } from "@/lib/core/money";
+import { lookCookie } from "@/lib/core/looks";
+import { templateFor } from "@/lib/core/templates";
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const msg = (e: unknown) => (e instanceof Error ? e.message : "Something went wrong. Try again.");
@@ -257,3 +260,17 @@ export async function savePage(slug: string, key: "about" | "join" | "contact" |
   to(path, "ok", "Page saved. It is live now.");
 }
 
+
+// The club's look. Kept from the preview bar before the club goes live; after
+// that it is no longer an officer's setting (ask Dockside).
+export async function keepLook(slug: string, skin: string) {
+  const { club, me } = await officer(slug);
+  const t = templateFor(skin);
+  if (!club.settings.demo || !t) redirect(`/${slug}/this-week`);
+  const theme = t.build(club.theme);
+  await db.update(clubs).set({ theme }).where(eq(clubs.id, club.id));
+  await withClub(club.id, (tx) => tx.insert(auditLog).values({ actorId: me.id, action: "look.use", detail: { from: club.theme.skin, to: skin } }));
+  (await cookies()).delete(lookCookie(slug));
+  revalidatePath(`/${slug}`, "layout");
+  revalidatePath("/");
+}

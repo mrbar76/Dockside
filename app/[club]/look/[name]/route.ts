@@ -1,12 +1,12 @@
 import { getClub } from "@/lib/core/clubs";
 import { lookCookie, looksFor } from "@/lib/core/looks";
 
-// Remembers which candidate look this phone wants to see, then goes back to
+// Remembers which template this phone wants to try on the club's preview, then goes back to
 // the page the person was on. Demo clubs only.
 export async function GET(req: Request, ctx: RouteContext<"/[club]/look/[name]">) {
   const { club: slug, name } = await ctx.params;
   const club = await getClub(slug);
-  const ok = club && looksFor(club).some((l) => l.label.toLowerCase() === name);
+  const ok = club && looksFor(club).some((l) => l.skin === name);
   const ref = req.headers.get("referer");
   let back = `/${slug}/this-week`;
   try {

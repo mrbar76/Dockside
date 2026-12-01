@@ -9,6 +9,7 @@ import { duesNow, fmtCents } from "@/lib/core/money";
 import { fmtDay, fmtDayShort } from "@/lib/core/time";
 import { Flash } from "@/components/Flash";
 import { billDues, recordPayment, remindDues } from "../../pay-actions";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata = { title: "Money" };
 
@@ -50,7 +51,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
           <form className="inline" action={billDues.bind(null, slug)}>
             <input type="hidden" name="year" value={year} />
             <p style={{ flex: 1 }}>No {year} bills yet. One bill per household, at {fmtCents(Math.round((club.settings.fees?.dues ?? 0) * 100))}.</p>
-            <button className="btn go">Bill {year} dues</button>
+            <SubmitButton className="btn go">Bill {year} dues</SubmitButton>
           </form>
         ) : (
           <>
@@ -60,7 +61,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
               <p><b>{fmtCents(outstanding)}</b> still owed</p>
               {dueOn && <p>Due {fmtDay(dueOn, club.timezone)}{rows[0].d.lateFeePct ? `, ${rows[0].d.lateFeePct}% late fee after` : ""}</p>}
             </div>
-            {open.length > 0 && <form action={remindDues.bind(null, slug, year)}><button className="btn quiet">Remind the {open.length} who owe</button></form>}
+            {open.length > 0 && <form action={remindDues.bind(null, slug, year)}><SubmitButton className="btn quiet" busy="Sending…">Remind the {open.length} who owe</SubmitButton></form>}
             <div className="scroll" tabIndex={0} role="region" aria-label="Dues by household, scrolls sideways">
               <table className="people">
                 <thead><tr><th>Household</th><th>Status</th><th>Amount</th><th></th></tr></thead>
@@ -75,7 +76,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
                           <form className="inline" action={recordPayment.bind(null, slug, "dues", r.d.id, `officers/money?year=${year}`)}>
                             <input name="note" placeholder="Check no." aria-label={`Check number for ${fullName(r.m)}`} style={{ width: "6.5rem" }} />
                             <input type="hidden" name="method" value="check" />
-                            <button className="btn sm quiet">Check in</button>
+                            <SubmitButton className="btn sm quiet">Check in</SubmitButton>
                           </form>
                         )}
                       </td>
