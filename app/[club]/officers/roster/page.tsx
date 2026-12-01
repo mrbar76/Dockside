@@ -28,16 +28,16 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
         <Link className="btn quiet" href={`/${slug}/officers/groups`}>Groups</Link>
         <a className="btn quiet" href={`/${slug}/officers/export/members.csv`}>Download the roster</a>
       </p>
-      <div className="scroll" tabIndex={0} role="region" aria-label="Roster table, scrolls sideways">
-        <table className="people">
+      <div className="scroll" tabIndex={0} role="region" aria-label="Roster table">
+        <table className="people stacked">
           <thead><tr><th>Name</th><th>Email</th><th>Boat</th><th>Hears by</th></tr></thead>
           <tbody>
             {people.map((m) => (
               <tr key={m.id}>
                 <td><Link href={`/${slug}/officers/members/${m.id}`}><b>{fullName(m)}</b></Link>{m.role === "officer" && <div className="small muted">{m.title ?? "Officer"}</div>}</td>
                 <td className="small">{m.email}</td>
-                <td>{m.boatName ?? ""}</td>
-                <td>{how[m.channel]}</td>
+                <td data-label="Boat">{m.boatName ?? ""}</td>
+                <td data-label="Hears by">{how[m.channel]}</td>
               </tr>
             ))}
           </tbody>

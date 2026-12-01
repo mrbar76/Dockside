@@ -95,6 +95,16 @@ main { flex: 1; padding-block: 1.75rem 6.5rem; }
 .people th, .people td { text-align: left; padding: 0.65rem 0.6rem 0.65rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .people th { font-size: 0.86rem; color: var(--muted); font-weight: 700; }
 .scroll { overflow-x: auto; }
+/* Directory and roster on a phone: one block per person, nothing off the edge.
+   The header row stays for screen readers. */
+@media (max-width: 39.99rem) {
+  .people.stacked thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .people.stacked, .people.stacked tbody, .people.stacked tr, .people.stacked td { display: block; }
+  .people.stacked tr { padding: 0.65rem 0; border-bottom: 1px solid var(--line); }
+  .people.stacked td { padding: 0.1rem 0; border: 0; overflow-wrap: anywhere; }
+  .people.stacked td:empty { display: none; }
+  .people.stacked td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); }
+}
 
 /* Tide panel */
 .tide { padding: 1.25rem 1.25rem 0.75rem; background: var(--wash); border-radius: var(--radius); }
