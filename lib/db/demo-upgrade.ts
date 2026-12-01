@@ -22,13 +22,20 @@ async function main() {
     await db.update(s.clubs).set({ theme: templateFor("harbour")!.build(MRBYC_MARK) }).where(eq(s.clubs.id, club.id));
     console.log("demo-upgrade: MRBYC look rebuilt as Harbour from its real burgee");
   }
-  // The made-up Harbor Point demo carries a founding year, so its dateline shows.
+  // MRBYC was founded in 1913 (Avi, Dec 1); its dateline shows it.
+  if (!club.settings.founded) {
+    club.settings = { ...club.settings, founded: 1913 };
+    await db.update(s.clubs).set({ settings: club.settings }).where(eq(s.clubs.id, club.id));
+    console.log("demo-upgrade: MRBYC demo founded 1913");
+  }
   const [hp] = await db.select().from(s.clubs).where(eq(s.clubs.slug, "harbor-point"));
   // Looks retired on Dec 1 (Chart, Burgee, Log, Signal, Commodore): Harbor Point moves to Ensign.
   if (hp?.settings.demo && !templateFor(hp.theme.skin)) {
+    console.log(`demo-upgrade: Harbor Point look before move: ${JSON.stringify(hp.theme)}`);
     await db.update(s.clubs).set({ theme: templateFor("ensign")!.build(hp.theme) }).where(eq(s.clubs.id, hp.id));
     console.log("demo-upgrade: Harbor Point look rebuilt as Ensign");
   }
+  // The made-up Harbor Point demo carries a founding year, so its dateline shows.
   if (hp?.settings.demo && !hp.settings.founded) {
     await db.update(s.clubs).set({ settings: { ...hp.settings, founded: 1952 } }).where(eq(s.clubs.id, hp.id));
     console.log("demo-upgrade: Harbor Point demo founded 1952");
