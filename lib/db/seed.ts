@@ -6,6 +6,7 @@ import { db, pool } from "./index";
 import * as s from "./schema";
 import { templateFor } from "../core/templates";
 import { addMrbycYear } from "./demo-year";
+import { addHarborPointPhoto } from "./demo-photo";
 
 // A one-page stand-in so every demo document opens. The club uploads the real one.
 async function sampleDoc(clubId: string, slug: string, d: { title: string; category: string; membersOnly?: boolean }) {
@@ -172,6 +173,7 @@ async function main() {
         await sampleDoc(clubId, "harbor-point", { title: "Join the club", category: "Join", membersOnly: false }),
         await sampleDoc(clubId, "harbor-point", { title: "Sailing instructions", category: "Racing" }),
       ]);
+      await addHarborPointPhoto(clubId, "Harbor Point Sailing Club");
     },
   );
   console.log("seeded demo clubs: mrbyc, harbor-point");

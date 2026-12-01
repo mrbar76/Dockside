@@ -5,6 +5,7 @@ import { eq } from "drizzle-orm";
 import { db, pool } from "./index";
 import * as s from "./schema";
 import { addMrbycYear, hasMrbycYear } from "./demo-year";
+import { addHarborPointPhoto, hasHomePhoto } from "./demo-photo";
 import { templateFor } from "../core/templates";
 
 // MRBYC's real burgee: yellow field, blue swoosh. Demos seeded before Dec 1
@@ -39,6 +40,11 @@ async function main() {
   if (hp?.settings.demo && !hp.settings.founded) {
     await db.update(s.clubs).set({ settings: { ...hp.settings, founded: 1952 } }).where(eq(s.clubs.id, hp.id));
     console.log("demo-upgrade: Harbor Point demo founded 1952");
+  }
+  // The Harbor Point demo gets its generated home photograph once (Avi, Dec 1). An officer's own photo stays.
+  if (hp?.settings.demo && !(await hasHomePhoto(hp.id))) {
+    await addHarborPointPhoto(hp.id, hp.name);
+    console.log("demo-upgrade: Harbor Point demo home photo added");
   }
   if (await hasMrbycYear(club.id)) return;
   await db.update(s.clubs).set({ settings: { ...club.settings, duesRule: { dueMonthDay: "03-01", lateFeePct: 20, lapseMonthDay: "04-01" }, fees: { ...club.settings.fees!, treasurer: "the Treasurer" } } }).where(eq(s.clubs.id, club.id));
