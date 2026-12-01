@@ -11,7 +11,7 @@
 .ds :focus-visible { outline: 2px solid var(--ds-brass); outline-offset: 4px; }
 
 .ds-hero { position: relative; flex: none; height: min(50dvh, 27rem); }
-.ds-hero img { object-fit: cover; object-position: 64% 45%; }
+.ds-hero img { object-fit: cover; object-position: 16% 45%; }
 .ds-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0A121C99 0%, #0A121C22 38%, var(--ds-night) 100%); }
 .ds-hero.bare { height: 9.5rem; }
 .ds-hero.bare::after { display: none; }
@@ -74,7 +74,7 @@
 @media (max-width: 55.99rem) {
   .ds:has(> .ds-hero:not(.bare)) { display: grid; grid-template-columns: minmax(0, 1fr); }
   .ds-hero:not(.bare) { grid-area: 1 / 1; height: auto; min-height: 100dvh; }
-  .ds-hero:not(.bare)::after { background: linear-gradient(#0A121C8C 0%, #0A121C00 22%, #0A121C33 42%, #0A121CEE 70%, var(--ds-night) 100%); }
+  .ds-hero:not(.bare)::after { background: linear-gradient(#0A121CB3 0%, #0A121C00 22%, #0A121C33 42%, #0A121CEE 70%, var(--ds-night) 100%); }
   .ds-hero:not(.bare) .ds-mono { display: none; }
   .ds-hero:not(.bare) .ds-brand { color: var(--ds-ivory); font-size: 0.8rem; letter-spacing: 0.42em; text-indent: 0.42em; }
   .ds-hero:not(.bare) ~ .ds-side .ds-body { grid-area: 1 / 1; align-self: end; margin: 0 auto; padding: 8rem 1.4rem calc(2.4rem + env(safe-area-inset-bottom, 0px)); }
