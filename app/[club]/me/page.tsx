@@ -10,6 +10,7 @@ import { dues, eventSignups, events, members } from "@/lib/db/schema";
 import { duesNow, fmtCents } from "@/lib/core/money";
 import { fmtDay } from "@/lib/core/time";
 import { chooseProfile, forgetAlerts, resetLinks, saveChannel, saveProfile, signOut } from "../actions";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata = { title: "Me" };
 
@@ -65,7 +66,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
           <p className="muted">More than one member shares this email address.</p>
           <div className="inline">
             {profiles.map((p) => (
-              <button key={p.id} name="memberId" value={p.id} className={`btn ${p.id === me.id ? "" : "quiet"}`}>{p.firstName}</button>
+              <SubmitButton key={p.id} name="memberId" value={p.id} className={`btn ${p.id === me.id ? "" : "quiet"}`}>{p.firstName}</SubmitButton>
             ))}
           </div>
         </form>
@@ -83,7 +84,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
         <label className="field"><span>Mobile number</span><input name="phone" type="tel" defaultValue={me.phone ?? ""} autoComplete="tel" /><small>Needed only for text messages.</small></label>
         <label className="check"><input type="checkbox" name="consent" defaultChecked={!!me.textConsentAt} /><span>I agree to get text messages from {club.name}. About one a week. Reply STOP to end them.</span></label>
         <label className="check"><input type="checkbox" name="inDirectory" defaultChecked={me.inDirectory} /><span>List me in the member directory.</span></label>
-        <button className="btn">Save</button>
+        <SubmitButton className="btn">Save</SubmitButton>
       </form>
       <form className="form stack" action={saveProfile.bind(null, slug)}>
         <h2>My details</h2>
@@ -102,7 +103,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
           <small>Boat owners see this when you raise a hand for a seat.</small>
         </label>
         <p className="muted small">To change your email address, ask an officer.</p>
-        <button className="btn">Save my details</button>
+        <SubmitButton className="btn">Save my details</SubmitButton>
       </form>
       <section className="form stack">
         <h2>Club events in my own calendar</h2>
@@ -113,13 +114,13 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
         <h2>Put the club on my Home Screen</h2>
         <p>iPhone: tap Share, then Add to Home Screen. Android: tap the menu, then Add to Home screen. Open the club from the new icon, come back to this page and turn alerts on.</p>
         <AlertsButton slug={slug} publicKey={process.env.VAPID_PUBLIC_KEY || null} />
-        <form action={forgetAlerts.bind(null, slug)}><button className="linkish small">Turn alerts off on all my phones</button></form>
+        <form action={forgetAlerts.bind(null, slug)}><SubmitButton className="linkish small">Turn alerts off on all my phones</SubmitButton></form>
       </section>
       <section className="form stack">
         <h2>My personal link</h2>
         <p>Opens this week&apos;s page with no sign-in. It is in your weekly message. Keep it to yourself.</p>
         <p className="copy">{base}/{slug}/w/{me.linkToken}</p>
-        <form action={resetLinks.bind(null, slug)}><button className="linkish small">Make new links and cancel the old ones</button></form>
+        <form action={resetLinks.bind(null, slug)}><SubmitButton className="linkish small">Make new links and cancel the old ones</SubmitButton></form>
       </section>
       <p className="inline">
         <Link className="btn quiet" href={`/${slug}/directory`}>Directory</Link>
@@ -127,7 +128,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
         {isOfficer && <Link className="btn quiet" href={`/${slug}/officers`}>Officers</Link>}
       </p>
       <p className="small">What the club keeps about you, and why: <Link href={`/${slug}/privacy`}>privacy</Link>.</p>
-      <form action={signOut.bind(null, slug)}><button className="linkish">Sign out</button></form>
+      <form action={signOut.bind(null, slug)}><SubmitButton className="linkish" busy="Signing out…">Sign out</SubmitButton></form>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 /* Shared structure. Every color, face and corner comes from a club's theme
    tokens (lib/core/theme.ts). Skin-specific treatments live in skins.css. */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-bottom: 5rem; }
 body { margin: 0; font-size: 18px; line-height: 1.55; background: #fff; color: #111; font-family: system-ui, sans-serif; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
@@ -51,6 +51,7 @@ main { flex: 1; padding-block: 1.75rem 6.5rem; }
   .tabs { position: static; border-top: 0; background: none; padding: 0 1.25rem 0.6rem; gap: 1.6rem; }
   .tabs a { flex: none; font-size: 1rem; padding: 0.2rem 0 0.35rem; border-top: 0; border-bottom: 3px solid transparent; margin: 0; }
   .tabs a[aria-current="page"] { border-bottom-color: var(--accent); }
+  html { scroll-padding-bottom: 0; }
   main { padding-bottom: 3rem; }
 }
 .foot { padding: 1.5rem 1.25rem 6rem; font-size: 0.89rem; color: var(--muted); border-top: 1px solid var(--line); }
@@ -60,6 +61,8 @@ main { flex: 1; padding-block: 1.75rem 6.5rem; }
 .btn { display: inline-block; padding: 0.7rem 1.15rem; min-height: 3rem; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--ink); color: var(--bg); font-weight: 700; text-decoration: none; cursor: pointer; }
 .btn.quiet { background: transparent; color: var(--ink); }
 .btn.go { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn[aria-busy="true"] { opacity: .7; cursor: progress; }
+.btn:disabled { cursor: default; }
 .btn.sm { min-height: 2.4rem; padding: 0.35rem 0.8rem; font-size: 0.92rem; }
 .linkish { background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
 .field { display: block; }
@@ -93,6 +96,16 @@ main { flex: 1; padding-block: 1.75rem 6.5rem; }
 .people th, .people td { text-align: left; padding: 0.65rem 0.6rem 0.65rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .people th { font-size: 0.86rem; color: var(--muted); font-weight: 700; }
 .scroll { overflow-x: auto; }
+/* Directory and roster on a phone: one block per person, nothing off the edge.
+   The header row stays for screen readers. */
+@media (max-width: 39.99rem) {
+  .people.stacked thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .people.stacked, .people.stacked tbody, .people.stacked tr, .people.stacked td { display: block; }
+  .people.stacked tr { padding: 0.65rem 0; border-bottom: 1px solid var(--line); }
+  .people.stacked td { padding: 0.1rem 0; border: 0; overflow-wrap: anywhere; }
+  .people.stacked td:empty { display: none; }
+  .people.stacked td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); }
+}
 
 /* Tide panel */
 .tide { padding: 1.25rem 1.25rem 0.75rem; background: var(--wash); border-radius: var(--radius); }

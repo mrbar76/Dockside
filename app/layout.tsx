@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: "Dockside", description: "One shared 
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );

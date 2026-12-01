@@ -5,6 +5,7 @@ import { listDocuments } from "@/lib/core/data";
 import { getViewer } from "@/lib/core/viewer";
 import { Flash } from "@/components/Flash";
 import { addDocument, deleteDocument } from "../officer-actions";
+import { SubmitButton } from "@/components/SubmitButton";
 
 export const metadata = { title: "Documents" };
 
@@ -28,7 +29,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
             {docs.filter((d) => d.category === c).map((d) => (
               <li key={d.id} className="inline" style={{ justifyContent: "space-between" }}>
                 <span><a href={d.url}>{d.title}</a>{officer && d.membersOnly && <span className="muted small"> members only</span>}</span>
-                {officer && <form action={deleteDocument.bind(null, slug, d.id)}><button className="btn sm quiet" aria-label={`Remove ${d.title}`}>Remove</button></form>}
+                {officer && <form action={deleteDocument.bind(null, slug, d.id)}><SubmitButton className="btn sm quiet" aria-label={`Remove ${d.title}`} busy="Removing…">Remove</SubmitButton></form>}
               </li>
             ))}
           </ul>
@@ -46,7 +47,7 @@ export default async function Page({ params, searchParams }: PageProps<"/[club]/
           <label className="field"><span>File</span><input name="file" type="file" accept=".pdf,.docx,.xlsx,.txt,image/jpeg,image/png,image/webp" /><small>PDF, Word, Excel or a picture, up to 4 MB.</small></label>
           <label className="field"><span>Or a link</span><input name="link" type="url" placeholder="https://" /><small>For anything bigger, share it from Google Drive or Dropbox and paste the link.</small></label>
           <label className="check"><input type="checkbox" name="membersOnly" defaultChecked /><span>Members only</span></label>
-          <button className="btn go">Add document</button>
+          <SubmitButton className="btn go">Add document</SubmitButton>
         </form>
       )}
     </div>
