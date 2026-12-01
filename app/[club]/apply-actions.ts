@@ -11,6 +11,7 @@ import { requireClub } from "@/lib/core/clubs";
 import { getViewer, origin } from "@/lib/core/viewer";
 import { newToken } from "@/lib/core/data";
 import { deliverTo } from "@/lib/core/deliver";
+import type { ApplyState } from "@/components/ApplyForm";
 import { STEPS, dropProofs, findSponsor, membershipRules, stageOf, tellApplicant, tellOfficers, type StepKey } from "@/lib/core/applications";
 
 const str = (f: FormData, k: string, max = 200) => String(f.get(k) ?? "").trim().slice(0, max);
@@ -21,10 +22,14 @@ const isUuid = (s: string) => /^[0-9a-f-]{36}$/.test(s);
 const PROOF_TYPES = new Set(["application/pdf", "image/jpeg", "image/png", "image/webp", "image/heic"]);
 const PROOF_MAX = 2 * 1024 * 1024;
 
-export async function submitApplication(slug: string, f: FormData) {
+// What the applicant typed, handed back when the form cannot be taken, so
+// nothing has to be typed twice. Files cannot be handed back.
+const APPLY_FIELDS = ["firstName", "lastName", "email", "phone", "businessPhone", "address", "zip", "occupation", "spouseName", "children",
+  "boatName", "boatType", "boatLength", "boatBeam", "sponsorName", "sponsorPhone", "sponsorEmail", "noSponsor", "interestsOther", "residency"];
+
+export async function submitApplication(slug: string, prev: ApplyState, f: FormData): Promise<ApplyState> {
   const club = await requireClub(slug);
   const rules = membershipRules(club);
-  const path = `/${slug}/join/apply`;
   if (str(f, "website")) to(`/${slug}/join`, "ok", "Thanks. The Membership Committee will be in touch."); // robots fill hidden fields
   const firstName = str(f, "firstName", 60), lastName = str(f, "lastName", 60), email = str(f, "email", 120).toLowerCase();
   let token = "";
@@ -72,7 +77,13 @@ export async function submitApplication(slug: string, f: FormData) {
       if (sponsor) await deliverTo(tx, club, sponsor, { subject: `${firstName} ${lastName} named you as sponsor`, body: `${firstName} ${lastName} applied to join and named you as sponsor. Sign off if you are happy to sponsor them.`, url: `${base}/${slug}/join/sponsor/${a.id}` }, "application");
       await tellOfficers(tx, club, { subject: `New membership application: ${firstName} ${lastName}`, body: `${firstName} ${lastName} applied online${a.sponsorName ? `, sponsored by ${a.sponsorName}` : ", with no sponsor yet"}.`, url: `${base}/${slug}/officers/applications/${a.id}` });
     });
-  } catch (e) { to(path, "error", msg(e)); }
+  } catch (e) {
+    return {
+      error: msg(e), tries: prev.tries + 1,
+      values: Object.fromEntries(APPLY_FIELDS.map((k) => [k, str(f, k, 300)])),
+      interests: f.getAll("interests").map(String).filter((i) => rules.committees.includes(i)),
+    };
+  }
   redirect(`/${slug}/join/status/${token}?ok=${encodeURIComponent("Your application is in. Keep this page: it shows where things stand.")}`);
 }
 
