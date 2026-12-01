@@ -22,6 +22,12 @@ async function main() {
     await db.update(s.clubs).set({ theme: templateFor("chart")!.build(MRBYC_MARK) }).where(eq(s.clubs.id, club.id));
     console.log("demo-upgrade: MRBYC look rebuilt from its real burgee");
   }
+  // The made-up Harbor Point demo carries a founding year, so its dateline shows.
+  const [hp] = await db.select().from(s.clubs).where(eq(s.clubs.slug, "harbor-point"));
+  if (hp?.settings.demo && !hp.settings.founded) {
+    await db.update(s.clubs).set({ settings: { ...hp.settings, founded: 1952 } }).where(eq(s.clubs.id, hp.id));
+    console.log("demo-upgrade: Harbor Point demo founded 1952");
+  }
   if (await hasMrbycYear(club.id)) return;
   await db.update(s.clubs).set({ settings: { ...club.settings, duesRule: { dueMonthDay: "03-01", lateFeePct: 20, lapseMonthDay: "04-01" }, fees: { ...club.settings.fees!, treasurer: "the Treasurer" } } }).where(eq(s.clubs.id, club.id));
   const r = await addMrbycYear(club.id, club.timezone);
