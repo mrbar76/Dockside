@@ -17,7 +17,7 @@
 :is([data-skin="harbour"], [data-skin="evening"]) .club-body:has(> .home-photo) .home-photo::after { content: ""; position: absolute; inset: 0; }
 :is([data-skin="harbour"], [data-skin="evening"]) .club-body:has(> .home-photo) .hero-mark { display: none; }
 :is([data-skin="harbour"], [data-skin="evening"]) .club-body:has(> .home-photo) .hero h1 { grid-column: 2; grid-row: 1; align-self: end; position: relative; z-index: 1; color: #fff; }
-:is([data-skin="harbour"], [data-skin="evening"]) .club-body:has(> .home-photo) .hero .place { grid-column: 2; grid-row: 2; position: relative; z-index: 1; margin: 0.6rem 0 0; padding-bottom: 1.6rem; color: rgba(255, 255, 255, 0.86); }
+:is([data-skin="harbour"], [data-skin="evening"]) .club-body:has(> .home-photo) .hero .place { grid-column: 2; grid-row: 2; position: relative; z-index: 1; margin: 0.6rem 0 0; padding-bottom: 1.6rem; color: rgba(255, 255, 255, 0.9); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55); }
 :is([data-skin="harbour"], [data-skin="evening"]) .club-body:has(> .home-photo) .hero h1 .hero-est { color: rgba(255, 255, 255, 0.86); }
 :is([data-skin="harbour"], [data-skin="evening"]) .club-body:has(> .home-photo) .hero :is(.lede, .actions, .hero-contact) { grid-column: 2; }
 :is([data-skin="harbour"], [data-skin="evening"]) .club-body:has(> .home-photo) .hero .lede { margin-top: 1.6rem; }
@@ -87,7 +87,7 @@
 [data-skin="ensign"] .masthead .who a { font-weight: 600; }
 @media (min-width: 52rem) {
   [data-skin="ensign"] .tabs { border-bottom: 0; }
-  [data-skin="ensign"] .tabs a { color: color-mix(in srgb, var(--on-brand) 72%, transparent); }
+  [data-skin="ensign"] .tabs a { color: color-mix(in srgb, var(--on-brand) 82%, transparent); }
   [data-skin="ensign"] .tabs a[aria-current="page"] { color: var(--on-brand); }
   [data-skin="ensign"] .tabs a[aria-current="page"]::before { background: var(--on-brand); height: 3px; }
 }

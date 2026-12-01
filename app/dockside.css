@@ -19,6 +19,7 @@
 .ds-brand {
   position: absolute; z-index: 1; inset: calc(1.4rem + env(safe-area-inset-top, 0px)) 0 auto; text-align: center;
   color: var(--ds-brass); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; text-indent: 0.3em;
+  text-shadow: 0 1px 10px rgba(10, 18, 28, 0.7);
 }
 .ds-mono {
   width: 2.5rem; height: 2.5rem; margin: 0 auto 0.6rem; display: grid; place-items: center;
