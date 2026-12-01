@@ -68,7 +68,7 @@ export const LOOKS: Record<string, { label: string; blurb: string; theme: Theme 
           brand: "#0B1530", onBrand: "#F6F2E8", accent: "#7C6220", onAccent: "#F6F2E8", wash: "#EFE9D9", wash2: "#EFE9D9",
           trim: "#D9B95B", warn: "#A8402B",
         },
-        fonts: { display: "'Bodoni Moda Variable', 'Bodoni MT', Didot, Georgia, serif", body: "'Jost Variable', system-ui, sans-serif" },
+        fonts: { display: "'Marcellus', 'Optima', 'Palatino Linotype', Georgia, serif", body: "'Jost Variable', system-ui, sans-serif" },
         radius: "0px",
         burgee: [YELLOW, BLUE, BLUE],
         burgeeStyle: "swoosh",

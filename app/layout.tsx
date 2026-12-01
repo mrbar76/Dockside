@@ -8,7 +8,7 @@ import "@fontsource/zilla-slab/500.css";
 import "@fontsource/zilla-slab/700.css";
 import "@fontsource/courier-prime/400.css";
 import "@fontsource/courier-prime/700.css";
-import "@fontsource-variable/bodoni-moda/wght.css";
+import "@fontsource/marcellus/400.css";
 import "@fontsource-variable/jost/wght.css";
 import "./globals.css";
 import "./skins.css";
