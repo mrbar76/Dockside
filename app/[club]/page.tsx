@@ -1,12 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
+import { cookies } from "next/headers";
 import { requireClub } from "@/lib/core/clubs";
 import { withClub } from "@/lib/db";
 import { clubPage, thisWeek } from "@/lib/core/data";
 import { getTides } from "@/lib/core/tides";
 import { getConditions } from "@/lib/core/wind";
 import { getViewer } from "@/lib/core/viewer";
+import { effectiveTheme, lookCookie } from "@/lib/core/looks";
 import { BoaterLine } from "@/components/BoaterLine";
+import { Burgee } from "@/components/Burgee";
 import { EventList } from "@/components/Lists";
 import { Prose } from "@/components/Prose";
 import { TidePanel } from "@/components/TidePanel";
@@ -28,10 +31,13 @@ export default async function ClubHome({ params }: PageProps<"/[club]">) {
   ]);
   const base = `/${club.slug}`;
   const photo = "photoId" in home ? home.photoId : null;
+  const theme = effectiveTheme(club, (await cookies()).get(lookCookie(club.slug))?.value);
   return (
     <>
       <section className="hero">
         <div className="wrap wide">
+          {/* The club's mark, for skins that lead the public page with it. Hidden unless a skin shows it. */}
+          <span className="hero-mark" aria-hidden="true"><Burgee colors={theme.burgee} style={theme.burgeeStyle} label="" /></span>
           <p className="place">{club.settings.address ?? club.settings.place}</p>
           <h1>{club.name}</h1>
           <p className="lede" style={{ marginTop: "0.9rem" }}>{club.tagline}</p>
